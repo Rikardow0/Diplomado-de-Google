@@ -34,12 +34,26 @@ const ACTIVE_BAR_COLOR: Record<ChapterId, string> = {
   ejecucion: 'bg-[#34A853]',
 };
 
+const VALID_CHAPTERS: ChapterId[] = ['inicio', 'diagnostico', 'estrategia', 'ejecucion'];
+
+function getChapterFromHash(): ChapterId {
+  if (typeof window === 'undefined') return 'inicio';
+  const raw = window.location.hash.replace(/^#\/?/, '') as ChapterId;
+  return VALID_CHAPTERS.includes(raw) ? raw : 'inicio';
+}
+
 export default function App() {
-  const [activeChapter, setActiveChapter] = useState<ChapterId>('inicio');
+  const [activeChapter, setActiveChapter] = useState<ChapterId>(getChapterFromHash);
   const [activeTopicId, setActiveTopicId] = useState<string | null>(null);
   const [indexOpen, setIndexOpen] = useState(false);
 
   const activeTopic = activeTopicId ? DEEP_DIVE_TOPICS[activeTopicId] ?? null : null;
+
+  useEffect(() => {
+    const onHashChange = () => setActiveChapter(getChapterFromHash());
+    window.addEventListener('hashchange', onHashChange);
+    return () => window.removeEventListener('hashchange', onHashChange);
+  }, []);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -47,6 +61,9 @@ export default function App() {
 
   const handleNavigate = (chapter: ChapterId) => {
     setActiveChapter(chapter);
+    if (typeof window !== 'undefined' && window.location.hash !== `#${chapter}`) {
+      window.history.replaceState(null, '', `#${chapter}`);
+    }
   };
 
   return (

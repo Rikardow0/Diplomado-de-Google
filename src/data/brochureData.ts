@@ -1,4 +1,10 @@
 import type { ActionPlanItem } from '../utils/projectMetrics';
+import heroCampusCpp from '../assets/images/hero_google_campus_cpp_1796849120070.jpg';
+import burnoutDev from '../assets/images/diagnostico_burnout_dev_1796849120561.jpg';
+import teamBalance from '../assets/images/bienestar_equilibrio_equipo_1796849121245.jpg';
+import architectureCppIso from '../assets/images/arquitectura_cpp_iso_1796849120722.jpg';
+import gradEquity from '../assets/images/equidad_colaboracion_grad_1796849123660.jpg';
+import globalScaling from '../assets/images/escalamiento_futuro_global_1796849125114.jpg';
 
 export type ChapterId = 'inicio' | 'diagnostico' | 'estrategia' | 'ejecucion';
 
@@ -36,12 +42,12 @@ export interface DeepDiveTopic {
 }
 
 export const BROCHURE_IMAGES = {
-  heroCampusCpp: '/src/assets/images/hero_google_campus_cpp_1796849120070.jpg',
-  burnoutDev: '/src/assets/images/diagnostico_burnout_dev_1796849120561.jpg',
-  teamBalance: '/src/assets/images/bienestar_equilibrio_equipo_1796849121245.jpg',
-  architectureCppIso: '/src/assets/images/arquitectura_cpp_iso_1796849120722.jpg',
-  gradEquity: '/src/assets/images/equidad_colaboracion_grad_1796849123660.jpg',
-  globalScaling: '/src/assets/images/escalamiento_futuro_global_1796849125114.jpg',
+  heroCampusCpp,
+  burnoutDev,
+  teamBalance,
+  architectureCppIso,
+  gradEquity,
+  globalScaling,
 } as const;
 
 export const PROJECT_META = {
