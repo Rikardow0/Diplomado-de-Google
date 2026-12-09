@@ -1,0 +1,8 @@
+{
+  "name": "Continuidad Contractual y Bienestar · Google LLC",
+  "description": "Folleto interactivo móvil del Plan de Mejora en Gestión del Talento Humano a 12 meses para Google LLC: diagnóstico, OKR, presupuesto USD 5M, ROI y cronograma ISO.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
