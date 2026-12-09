@@ -49,6 +49,15 @@ export default function App() {
 
   const activeTopic = activeTopicId ? DEEP_DIVE_TOPICS[activeTopicId] ?? null : null;
 
+  const isDrawerOpen = Boolean(activeTopic) || indexOpen;
+
+  useEffect(() => {
+    document.body.style.overflow = isDrawerOpen ? 'hidden' : '';
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [isDrawerOpen]);
+
   useEffect(() => {
     const onHashChange = () => setActiveChapter(getChapterFromHash());
     window.addEventListener('hashchange', onHashChange);
@@ -62,7 +71,11 @@ export default function App() {
   const handleNavigate = (chapter: ChapterId) => {
     setActiveChapter(chapter);
     if (typeof window !== 'undefined' && window.location.hash !== `#${chapter}`) {
-      window.history.replaceState(null, '', `#${chapter}`);
+      try {
+        window.history.replaceState(null, '', `#${chapter}`);
+      } catch {
+        window.location.hash = chapter;
+      }
     }
   };
 

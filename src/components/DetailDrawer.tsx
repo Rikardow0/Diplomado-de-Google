@@ -33,11 +33,8 @@ export function DetailDrawer({ topic, onClose }: DetailDrawerProps) {
         onClose();
       }
     };
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = 'hidden';
     window.addEventListener('keydown', onKeyDown);
     return () => {
-      document.body.style.overflow = prevOverflow;
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [topic, onClose]);
