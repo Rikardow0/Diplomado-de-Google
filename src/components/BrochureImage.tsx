@@ -8,6 +8,7 @@ interface BrochureImageProps {
   aspectClass?: string;
   className?: string;
   priority?: boolean;
+  fit?: 'cover' | 'contain';
 }
 
 export function BrochureImage({
@@ -17,6 +18,7 @@ export function BrochureImage({
   aspectClass = 'aspect-[4/3]',
   className = '',
   priority = false,
+  fit = 'cover',
 }: BrochureImageProps) {
   const [failed, setFailed] = useState(false);
 
@@ -24,11 +26,19 @@ export function BrochureImage({
     setFailed(false);
   }, [src]);
 
+  const isContain = fit === 'contain';
+
   return (
     <figure
-      className={`flex flex-col overflow-hidden rounded-2xl border border-[#DADCE0] bg-[#F8F9FA] ${className}`}
+      className={`flex flex-col overflow-hidden rounded-2xl border border-[#DADCE0] ${
+        isContain ? 'bg-white' : 'bg-[#F8F9FA]'
+      } ${className}`}
     >
-      <div className={`relative w-full flex-1 overflow-hidden bg-[#F1F3F4] ${aspectClass}`}>
+      <div
+        className={`relative w-full flex-1 overflow-hidden ${
+          isContain ? 'flex items-center justify-center bg-white p-3' : 'bg-[#F1F3F4]'
+        } ${aspectClass}`}
+      >
         {!failed ? (
           <img
             src={src}
@@ -36,7 +46,9 @@ export function BrochureImage({
             loading={priority ? 'eager' : 'lazy'}
             referrerPolicy="no-referrer"
             onError={() => setFailed(true)}
-            className="h-full w-full object-cover transition-transform duration-500 ease-out"
+            className={`h-full w-full transition-transform duration-500 ease-out ${
+              isContain ? 'object-contain' : 'object-cover'
+            }`}
           />
         ) : (
           <div className="flex h-full w-full flex-col items-center justify-center gap-2 bg-gradient-to-br from-[#E8F0FE] via-[#F8F9FA] to-[#E6F4EA] p-6 text-center">

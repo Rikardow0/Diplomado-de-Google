@@ -51,7 +51,6 @@ export function IndexDrawer({
 
             <div className="flex items-center justify-between border-b border-[#E8EAED] px-5 py-4">
               <div>
-                <p className="text-xs font-semibold text-[#1A73E8]">Navegación guiada · Ley de Hick</p>
                 <h2 id="index-drawer-title" className="text-lg font-bold text-[#202124]">
                   Índice del folleto
                 </h2>

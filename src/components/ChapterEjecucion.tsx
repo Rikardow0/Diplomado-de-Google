@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { BookOpen, Calendar, CheckCircle2, Code2, Shield, TrendingUp } from 'lucide-react';
+import { BookOpen, Calendar, CheckCircle2, Shield, TrendingUp } from 'lucide-react';
 import {
   BROCHURE_IMAGES,
   BUDGET_BREAKDOWN,
@@ -19,10 +19,20 @@ interface ChapterEjecucionProps {
   onOpenTopic: (topicId: string) => void;
 }
 
+const INACTION_MONTH12_MAP: Record<string, { value: string; note: string }> = {
+  'Rotación voluntaria (roles críticos)': { value: '16,4 %', note: '+2,6 pp de fuga en talento crítico' },
+  'Prevalencia de burnout (CIE-11)': { value: '63,0 %', note: 'Desgaste crónico en ascenso' },
+  'Jornada efectiva semanal': { value: '60+ h', note: 'Sobrecarga sostenida y más errores' },
+  'Mensajería fuera de horario': { value: '34,0 %', note: 'Cultura always-on sin recuperación' },
+  'Cuota forzada baja en GRAD': { value: '6,0 %', note: 'Competencia interna y desconfianza' },
+  'Percepción de justicia evaluativa': { value: '42,0 %', note: 'Mayor conflictividad y rotación' },
+};
+
 export function ChapterEjecucion({ onOpenTopic }: ChapterEjecucionProps) {
   const [roiMode, setRoiMode] = useState<RoiScenarioMode>('estandar');
   const [retainedCount, setRetainedCount] = useState<number>(180);
   const [activeQuarterId, setActiveQuarterId] = useState<QuarterMilestone['id']>('Q1');
+  const [month12View, setMonth12View] = useState<'plan' | 'inaccion'>('plan');
 
   const roi = calculateRoiScenario(roiMode, retainedCount);
   const activeQuarter =
@@ -344,8 +354,8 @@ export function ChapterEjecucion({ onOpenTopic }: ChapterEjecucionProps) {
                 className="flex min-h-[44px] w-full items-center justify-between rounded-xl bg-[#E6F4EA] px-4 py-2.5 text-xs font-semibold text-[#137333] transition-colors hover:bg-[#CEEAD6]"
               >
                 <span className="flex items-center gap-2">
-                  <Code2 className="h-4 w-4" aria-hidden="true" />
-                  <span>Auditoría HIPAA/GDPR, TML y C++</span>
+                  <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
+                  <span>Auditoría HIPAA/GDPR y tablero TML</span>
                 </span>
                 <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
               </button>
@@ -357,28 +367,79 @@ export function ChapterEjecucion({ onOpenTopic }: ChapterEjecucionProps) {
       {/* Month 12 Expected Transformation + Conclusions */}
       <section className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
         <div className="rounded-3xl border border-[#DADCE0] bg-white p-5 sm:p-6 lg:col-span-7">
-          <p className="text-xs font-semibold text-[#1E8E3E]">Resultados deseados · Mes 12</p>
-          <h2 className="mt-1 text-xl font-bold text-[#202124]">
-            Lo que cambia al completar el año
-          </h2>
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <div>
+              <p className="text-xs font-semibold text-[#1E8E3E]">Resultados proyectados · Mes 12</p>
+              <h2 className="mt-1 text-xl font-bold text-[#202124]">
+                {month12View === 'plan'
+                  ? 'Lo que cambia al completar el año'
+                  : 'Lo que pasa si no se aplica el plan'}
+              </h2>
+            </div>
+
+            <div
+              role="tablist"
+              aria-label="Alternar resultado Mes 12 con plan o sin intervención"
+              className="inline-flex rounded-xl bg-[#F1F3F4] p-1 shrink-0"
+            >
+              <button
+                type="button"
+                role="tab"
+                aria-selected={month12View === 'plan'}
+                onClick={() => setMonth12View('plan')}
+                className={`min-h-[38px] rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                  month12View === 'plan'
+                    ? 'bg-[#1E8E3E] text-white'
+                    : 'text-[#5F6368] hover:text-[#202124]'
+                }`}
+              >
+                Con el plan
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={month12View === 'inaccion'}
+                onClick={() => setMonth12View('inaccion')}
+                className={`min-h-[38px] rounded-lg px-3 py-1.5 text-xs font-semibold transition-colors whitespace-nowrap ${
+                  month12View === 'inaccion'
+                    ? 'bg-[#D93025] text-white'
+                    : 'text-[#5F6368] hover:text-[#202124]'
+                }`}
+              >
+                Sin actuar
+              </button>
+            </div>
+          </div>
 
           <div className="mt-5 divide-y divide-[#E8EAED]">
-            {MONTH12_COMPARISON.map((row) => (
-              <div
-                key={row.metric}
-                className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between"
-              >
-                <div className="min-w-0">
-                  <p className="text-sm font-semibold text-[#202124]">{row.metric}</p>
-                  <p className="text-xs text-[#5F6368]">{row.delta}</p>
+            {MONTH12_COMPARISON.map((row) => {
+              const inactionRow = INACTION_MONTH12_MAP[row.metric];
+              const showingInaction = month12View === 'inaccion' && Boolean(inactionRow);
+              return (
+                <div
+                  key={row.metric}
+                  className="flex flex-col gap-1 py-3 sm:flex-row sm:items-center sm:justify-between"
+                >
+                  <div className="min-w-0">
+                    <p className="text-sm font-semibold text-[#202124]">{row.metric}</p>
+                    <p className="text-xs text-[#5F6368]">
+                      {showingInaction ? inactionRow.note : row.delta}
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2 font-mono text-xs tabular-nums shrink-0">
+                    <span className="text-[#5F6368] line-through">{row.today}</span>
+                    <span aria-hidden="true" className="text-[#5F6368]">→</span>
+                    <span
+                      className={`font-bold ${
+                        showingInaction ? 'text-[#D93025]' : 'text-[#1E8E3E]'
+                      }`}
+                    >
+                      {showingInaction ? inactionRow.value : row.target}
+                    </span>
+                  </div>
                 </div>
-                <div className="flex items-center gap-2 font-mono text-xs tabular-nums shrink-0">
-                  <span className="text-[#5F6368] line-through">{row.today}</span>
-                  <span aria-hidden="true" className="text-[#5F6368]">→</span>
-                  <span className="font-bold text-[#1E8E3E]">{row.target}</span>
-                </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 

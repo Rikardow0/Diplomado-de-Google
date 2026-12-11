@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react';
-import { Check, Code2, Copy, X } from 'lucide-react';
+import { useEffect } from 'react';
+import { X } from 'lucide-react';
 import type { DeepDiveTopic, GoogleAccent } from '../data/brochureData';
 import { BrochureImage } from './BrochureImage';
 
@@ -23,11 +23,8 @@ const ACCENT_SURFACE: Record<GoogleAccent, string> = {
 };
 
 export function DetailDrawer({ topic, onClose }: DetailDrawerProps) {
-  const [copiedCode, setCopiedCode] = useState(false);
-
   useEffect(() => {
     if (!topic) return;
-    setCopiedCode(false);
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         onClose();
@@ -38,16 +35,6 @@ export function DetailDrawer({ topic, onClose }: DetailDrawerProps) {
       window.removeEventListener('keydown', onKeyDown);
     };
   }, [topic, onClose]);
-
-  const handleCopyCode = async (code: string) => {
-    try {
-      await navigator.clipboard.writeText(code);
-      setCopiedCode(true);
-      setTimeout(() => setCopiedCode(false), 1800);
-    } catch {
-      setCopiedCode(false);
-    }
-  };
 
   if (!topic) return null;
 
@@ -120,7 +107,14 @@ export function DetailDrawer({ topic, onClose }: DetailDrawerProps) {
                   <BrochureImage
                     src={topic.image}
                     alt={topic.imageAlt ?? topic.title}
-                    aspectClass="aspect-[16/9]"
+                    aspectClass={
+                      topic.image.includes('arquitectura_plan_espanol')
+                        ? 'aspect-[4/3]'
+                        : 'aspect-[16/9]'
+                    }
+                    fit={
+                      topic.image.includes('arquitectura_plan_espanol') ? 'contain' : 'cover'
+                    }
                   />
                 </div>
               )}
@@ -197,40 +191,6 @@ export function DetailDrawer({ topic, onClose }: DetailDrawerProps) {
                             ))}
                           </tbody>
                         </table>
-                      </div>
-                    )}
-
-                    {section.cppSnippet && (
-                      <div className="overflow-hidden rounded-2xl border border-[#DADCE0] bg-[#202124] text-[#F8F9FA]">
-                        <div className="flex items-center justify-between border-b border-white/10 px-4 py-2.5">
-                          <div className="flex items-center gap-2 text-xs text-[#BDC1C6]">
-                            <Code2 className="h-4 w-4 text-[#8AB4F8]" aria-hidden="true" />
-                            <span className="font-mono">{section.cppSnippet.filename}</span>
-                          </div>
-                          <button
-                            type="button"
-                            onClick={() => handleCopyCode(section.cppSnippet!.code)}
-                            className="flex min-h-[36px] items-center gap-1.5 rounded-lg px-2.5 py-1 text-xs font-medium text-[#E8EAED] transition-colors hover:bg-white/10 whitespace-nowrap shrink-0"
-                          >
-                            {copiedCode ? (
-                              <>
-                                <Check className="h-3.5 w-3.5 text-[#81C995]" aria-hidden="true" />
-                                <span>Copiado</span>
-                              </>
-                            ) : (
-                              <>
-                                <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                                <span>Copiar C++</span>
-                              </>
-                            )}
-                          </button>
-                        </div>
-                        <pre className="overflow-x-auto p-4 font-mono text-xs leading-relaxed text-[#E8EAED]">
-                          <code>{section.cppSnippet.code}</code>
-                        </pre>
-                        <div className="border-t border-white/10 bg-white/5 px-4 py-2 text-xs text-[#BDC1C6]">
-                          {section.cppSnippet.caption}
-                        </div>
                       </div>
                     )}
                   </section>

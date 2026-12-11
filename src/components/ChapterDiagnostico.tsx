@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, BookOpen, Code2, ShieldAlert, Users } from 'lucide-react';
+import { ArrowRight, BookOpen, ShieldAlert, Users } from 'lucide-react';
 import { BROCHURE_IMAGES, type ChapterId } from '../data/brochureData';
 import { evaluateWorkweekRisk } from '../utils/projectMetrics';
 import { BrochureImage } from './BrochureImage';
@@ -9,9 +9,100 @@ interface ChapterDiagnosticoProps {
   onNavigate: (chapter: ChapterId) => void;
 }
 
+type SymptomScenario = 'hoy' | 'inaccion' | 'plan';
+
+const SYMPTOM_SCENARIOS: Record<
+  SymptomScenario,
+  {
+    footnote: string;
+    items: { num: string; title: string; detail: string; accent: string; surface: string }[];
+  }
+> = {
+  hoy: {
+    footnote: '57 % reporta burnout (Ipsos 2026) · 80 % carga pesada (Deloitte 2025)',
+    items: [
+      {
+        num: '01',
+        title: 'Sobrecarga',
+        detail: '60 h semanales, presencialidad rígida y mandos medios comprimidos.',
+        accent: 'text-[#D93025]',
+        surface: 'bg-[#F8F9FA]',
+      },
+      {
+        num: '02',
+        title: 'Incertidumbre',
+        detail: 'Cuota baja de 6 % en GRAD y más de 70.000 ofertas de retiro (VEP).',
+        accent: 'text-[#B06000]',
+        surface: 'bg-[#F8F9FA]',
+      },
+      {
+        num: '03',
+        title: 'Conflicto colectivo',
+        detail: '4.500 firmas por estabilidad y acceso sindical en Reino Unido/DeepMind.',
+        accent: 'text-[#1A73E8]',
+        surface: 'bg-[#F8F9FA]',
+      },
+    ],
+  },
+  inaccion: {
+    footnote: 'Proyección a 12 meses sin intervención: ~465 salidas críticas y USD 144,5 M en reemplazos.',
+    items: [
+      {
+        num: '+52 %',
+        title: 'Desgaste crónico',
+        detail: 'El burnout escala a 52,5 % y el rendimiento cae en equipos de IA.',
+        accent: 'text-[#A50E0E]',
+        surface: 'bg-[#FCE8E6]/65',
+      },
+      {
+        num: '16,4 %',
+        title: 'Fuga de talento',
+        detail: 'La rotación en roles críticos sube y erosiona el conocimiento técnico.',
+        accent: 'text-[#A50E0E]',
+        surface: 'bg-[#FCE8E6]/65',
+      },
+      {
+        num: '17 %',
+        title: 'Fractura interna',
+        detail: 'El compromiso gerencial cae aún más y escalan las disputas colectivas.',
+        accent: 'text-[#A50E0E]',
+        surface: 'bg-[#FCE8E6]/65',
+      },
+    ],
+  },
+  plan: {
+    footnote: 'Proyección Mes 12 con el plan: 180 salidas críticas evitadas y retorno estándar 11,19×.',
+    items: [
+      {
+        num: '40 h',
+        title: 'Carga sostenible',
+        detail: 'Protocolo STAR, ≤ 3 OKR activos y descenso del burnout a ≤ 33,0 %.',
+        accent: 'text-[#137333]',
+        surface: 'bg-[#E6F4EA]/65',
+      },
+      {
+        num: '< 8 %',
+        title: 'Estabilidad real',
+        detail: 'GRAD sin cuota (0 %), Check-ins trimestrales y retención de especialistas.',
+        accent: 'text-[#137333]',
+        surface: 'bg-[#E6F4EA]/65',
+      },
+      {
+        num: '≥ 75 %',
+        title: 'Confianza restaurada',
+        detail: 'Equidad en Googlegeist, apoyo a líderes y medición anónima TML.',
+        accent: 'text-[#137333]',
+        surface: 'bg-[#E6F4EA]/65',
+      },
+    ],
+  },
+};
+
 export function ChapterDiagnostico({ onOpenTopic, onNavigate }: ChapterDiagnosticoProps) {
   const [weeklyHours, setWeeklyHours] = useState<number>(60);
+  const [symptomView, setSymptomView] = useState<SymptomScenario>('hoy');
   const evaluation = evaluateWorkweekRisk(weeklyHours);
+  const activeSymptoms = SYMPTOM_SCENARIOS[symptomView];
 
   const tierColors =
     evaluation.tier === 'optimo'
@@ -39,7 +130,7 @@ export function ChapterDiagnostico({ onOpenTopic, onNavigate }: ChapterDiagnosti
         <div className="lg:col-span-5">
           <BrochureImage
             src={BROCHURE_IMAGES.burnoutDev}
-            alt="Ingeniero de software en jornada nocturna de 60 horas frente a código C++"
+            alt="Profesional de tecnología en jornada nocturna prolongada frente al computador"
             caption="Sobrecarga en equipos de ingeniería e IA: jornadas de 60 h y disponibilidad permanente."
             aspectClass="aspect-[4/3] lg:aspect-auto lg:min-h-[260px]"
             className="h-full"
@@ -48,36 +139,60 @@ export function ChapterDiagnostico({ onOpenTopic, onNavigate }: ChapterDiagnosti
 
         <div className="flex flex-col justify-between rounded-3xl border border-[#DADCE0] bg-white p-5 sm:p-6 lg:col-span-7">
           <div>
-            <h2 className="text-lg font-bold text-[#202124]">Tres síntomas visibles en la operación</h2>
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <h2 className="text-lg font-bold text-[#202124]">Tres síntomas visibles en la operación</h2>
+              <div
+                role="tablist"
+                aria-label="Comparar evolución de los síntomas"
+                className="inline-flex rounded-xl bg-[#F1F3F4] p-1"
+              >
+                {(
+                  [
+                    { id: 'hoy', label: 'Hoy' },
+                    { id: 'inaccion', label: 'Sin actuar' },
+                    { id: 'plan', label: 'Con el plan' },
+                  ] as const
+                ).map((tab) => {
+                  const selected = symptomView === tab.id;
+                  return (
+                    <button
+                      key={tab.id}
+                      type="button"
+                      role="tab"
+                      aria-selected={selected}
+                      onClick={() => setSymptomView(tab.id)}
+                      className={`min-h-[36px] rounded-lg px-3 py-1 text-xs font-semibold transition-colors whitespace-nowrap ${
+                        selected
+                          ? tab.id === 'inaccion'
+                            ? 'bg-[#D93025] text-white'
+                            : tab.id === 'plan'
+                              ? 'bg-[#1E8E3E] text-white'
+                              : 'bg-white text-[#202124] shadow-sm'
+                          : 'text-[#5F6368] hover:text-[#202124]'
+                      }`}
+                    >
+                      {tab.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-              <div className="rounded-2xl bg-[#F8F9FA] p-4">
-                <p className="font-display text-xl font-bold text-[#D93025]">01</p>
-                <h3 className="mt-1 text-sm font-bold text-[#202124]">Sobrecarga</h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#5F6368]">
-                  60 h semanales, presencialidad rígida y mandos medios comprimidos.
-                </p>
-              </div>
-              <div className="rounded-2xl bg-[#F8F9FA] p-4">
-                <p className="font-display text-xl font-bold text-[#B06000]">02</p>
-                <h3 className="mt-1 text-sm font-bold text-[#202124]">Incertidumbre</h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#5F6368]">
-                  Cuota baja de 6 % en GRAD y más de 70.000 ofertas de retiro (VEP).
-                </p>
-              </div>
-              <div className="rounded-2xl bg-[#F8F9FA] p-4">
-                <p className="font-display text-xl font-bold text-[#1A73E8]">03</p>
-                <h3 className="mt-1 text-sm font-bold text-[#202124]">Conflicto colectivo</h3>
-                <p className="mt-1 text-xs leading-relaxed text-[#5F6368]">
-                  4.500 firmas por estabilidad y acceso sindical en Reino Unido/DeepMind.
-                </p>
-              </div>
+              {activeSymptoms.items.map((item) => (
+                <div key={item.title} className={`rounded-2xl p-4 transition-colors ${item.surface}`}>
+                  <p className={`font-display text-xl font-bold tabular-nums ${item.accent}`}>
+                    {item.num}
+                  </p>
+                  <h3 className="mt-1 text-sm font-bold text-[#202124]">{item.title}</h3>
+                  <p className="mt-1 text-xs leading-relaxed text-[#5F6368]">{item.detail}</p>
+                </div>
+              ))}
             </div>
           </div>
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#E8EAED] pt-4">
-            <p className="text-xs font-medium text-[#5F6368]">
-              57 % reporta burnout (Ipsos 2026) · 80 % carga pesada (Deloitte 2025)
-            </p>
+            <p className="text-xs font-medium text-[#5F6368]">{activeSymptoms.footnote}</p>
             <button
               type="button"
               onClick={() => onOpenTopic('crisis-confianza')}
@@ -196,8 +311,8 @@ export function ChapterDiagnostico({ onOpenTopic, onNavigate }: ChapterDiagnosti
               onClick={() => onOpenTopic('evidencia-biologica')}
               className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#DADCE0] bg-white px-4 py-2.5 text-sm font-semibold text-[#1A73E8] transition-colors hover:bg-[#E8F0FE] whitespace-nowrap"
             >
-              <Code2 className="h-4 w-4" aria-hidden="true" />
-              <span>Ver fatiga cognitiva y regla C++</span>
+              <BookOpen className="h-4 w-4" aria-hidden="true" />
+              <span>Ver evidencia sobre fatiga cognitiva</span>
             </button>
           </div>
         </div>

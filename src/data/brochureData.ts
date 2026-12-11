@@ -2,7 +2,7 @@ import type { ActionPlanItem } from '../utils/projectMetrics';
 import heroCampusCpp from '../assets/images/hero_google_campus_cpp_1796849120070.jpg';
 import burnoutDev from '../assets/images/diagnostico_burnout_dev_1796849120561.jpg';
 import teamBalance from '../assets/images/bienestar_equilibrio_equipo_1796849121245.jpg';
-import architectureCppIso from '../assets/images/arquitectura_cpp_iso_1796849120722.jpg';
+import architectureCppIso from '../assets/images/arquitectura_plan_espanol_1797003223662.jpg';
 import gradEquity from '../assets/images/equidad_colaboracion_grad_1796849123660.jpg';
 import globalScaling from '../assets/images/escalamiento_futuro_global_1796849125114.jpg';
 
@@ -20,11 +20,6 @@ export interface DeepDiveSection {
   paragraphs?: string[];
   bullets?: string[];
   table?: DeepDiveTable;
-  cppSnippet?: {
-    filename: string;
-    caption: string;
-    code: string;
-  };
 }
 
 export interface DeepDiveTopic {
@@ -79,7 +74,7 @@ export const CHAPTERS: ChapterMeta[] = [
     navLabel: 'Inicio',
     number: '00',
     title: 'Portada Ejecutiva',
-    summary: 'Visión general del proyecto, contexto financiero de Alphabet y acceso guiado por Ley de Hick.',
+    summary: 'Visión general del proyecto, contexto financiero de Alphabet y acceso directo a los capítulos.',
     accent: 'blue',
     kpiValue: '12 meses',
     kpiLabel: 'Horizonte de estabilización',
@@ -410,21 +405,13 @@ export const DEEP_DIVE_TOPICS: Record<string, DeepDiveTopic> = {
         },
       },
       {
-        heading: 'Regla técnica en ingeniería (C++ Policy Model)',
-        cppSnippet: {
-          filename: 'workload_physiological_guard.hpp',
-          caption: 'Representación técnica en C++ del techo fisiológico incorporado en el plan de Google LLC.',
-          code: `struct WorkweekBounds {
-  static constexpr int kStandardHours = 40;
-  static constexpr int kExceptionalCapHours = 48;
-  static constexpr int kMinDailyRestHours = 11;
-  static constexpr int kPeerReviewTriggerHours = 8;
-
-  static bool requiresMandatoryEscalation(int weekly_hours, int rest_hours) {
-    return weekly_hours > kExceptionalCapHours || rest_hours < kMinDailyRestHours;
-  }
-};`,
-        },
+        heading: 'Límites operativos aplicados en el plan',
+        bullets: [
+          'Jornada estándar de 40 horas semanales con foco en entregables verificables.',
+          'Tope excepcional de 48 horas semanales solo en contingencias aprobadas.',
+          'Descanso diario obligatorio mínimo de 11 horas continuas entre jornadas.',
+          'Revisión obligatoria por pares y escalamiento preventivo al superar 8 horas continuas de trabajo crítico.',
+        ],
       },
     ],
     sources: [
@@ -477,7 +464,7 @@ export const DEEP_DIVE_TOPICS: Record<string, DeepDiveTopic> = {
     subtitle: 'Restricciones biológicas, organizacionales, de seguridad ocupacional y regulatorias multijurisdiccionales.',
     accent: 'yellow',
     image: BROCHURE_IMAGES.architectureCppIso,
-    imageAlt: 'Diagrama isométrico modular de restricciones ISO y arquitectura de software C++',
+    imageAlt: 'Diagrama en español de las tres capas del plan: Prevención ISO 45003, Enfoque Google re:Work y Medición Segura ISO 30414 hacia la meta del Mes 12',
     sections: [
       {
         heading: 'Matriz de restricciones técnicas no negociables',
@@ -553,7 +540,7 @@ export const DEEP_DIVE_TOPICS: Record<string, DeepDiveTopic> = {
     subtitle: 'Estabilizar la permanencia en roles críticos y erradicar la cultura always-on sin degradar entregas.',
     accent: 'blue',
     image: BROCHURE_IMAGES.heroCampusCpp,
-    imageAlt: 'Espacio de ingeniería equilibrado con código C++ y luz natural',
+    imageAlt: 'Equipo de ingeniería colaborando en un espacio luminoso y equilibrado',
     keyStats: [
       { value: '< 8,0 %', label: 'KR 1.1 · Rotación crítica (base 13,8 %)' },
       { value: '40 h / < 5 %', label: 'KR 1.2 · Jornada y mensajes fuera de horario' },
@@ -575,21 +562,12 @@ export const DEEP_DIVE_TOPICS: Record<string, DeepDiveTopic> = {
         ],
       },
       {
-        heading: 'Regla de enrutamiento de desconexión (C++)',
-        cppSnippet: {
-          filename: 'workspace_quiet_hours.cpp',
-          caption: 'Lógica de control híbrido en Workspace que protege la desconexión sin frenar guardias P0/P1.',
-          code: `enum class ChannelPriority { kRoutine, kOnCallP0, kOnCallP1 };
-
-DeliveryAction routeMessage(ChannelPriority priority, bool in_recipient_work_hours) {
-  if (priority == ChannelPriority::kOnCallP0 || priority == ChannelPriority::kOnCallP1) {
-    return DeliveryAction::kDeliverImmediately; // Excepción crítica de infraestructura
-  }
-  return in_recipient_work_hours
-      ? DeliveryAction::kDeliverImmediately
-      : DeliveryAction::kScheduleNextCoreWindow; // Scheduled Send por defecto
-}`,
-        },
+        heading: 'Cómo opera la desconexión digital en Google Workspace',
+        bullets: [
+          'Mensajes rutinarios fuera de horario: se programan automáticamente (Scheduled Send) para entregarse al inicio de la siguiente ventana laboral del destinatario.',
+          'Incidentes críticos de infraestructura (guardias P0 y P1): mantienen entrega inmediata para no afectar la continuidad del servicio.',
+          'Ventanas de descanso (Quiet Hours): bloquean notificaciones no urgentes sin necesidad de comprar software externo.',
+        ],
       },
     ],
     sources: [
@@ -800,7 +778,7 @@ DeliveryAction routeMessage(ChannelPriority priority, bool in_recipient_work_hou
     subtitle: 'Trazabilidad objetiva de los 12 meses con cortafuegos clínico y agregación estadística estricta.',
     accent: 'green',
     image: BROCHURE_IMAGES.architectureCppIso,
-    imageAlt: 'Arquitectura auditable de privacidad y niveles TML en C++',
+    imageAlt: 'Diagrama en español de las tres capas del plan incluyendo medición anónima ISO 30414 y cumplimiento HIPAA/GDPR',
     sections: [
       {
         heading: 'Niveles TML (ISO 30414:2025)',
@@ -811,24 +789,12 @@ DeliveryAction routeMessage(ChannelPriority priority, bool in_recipient_work_hou
         ],
       },
       {
-        heading: 'Cortafuegos de privacidad en C++ (k-Anonimato n ≥ 10)',
-        cppSnippet: {
-          filename: 'iso30414_privacy_gate.hpp',
-          caption: 'Implementación conceptual en C++ del bloqueo de reidentificación (HIPAA/GDPR) y veto a métricas en Blue Dot.',
-          code: `struct TelemetryBucket {
-  std::string tml_tier; // "TOP" | "MID" | "LOW"
-  int respondent_count;
-  double after_hours_ratio;
-  bool is_blue_dot_network;
-};
-
-std::optional<double> publishAggregatedMetric(const TelemetryBucket& b) {
-  constexpr int kMinAnonymityGroup = 10;
-  if (b.is_blue_dot_network) return std::nullopt; // Blue Dot: 0 KPIs por diseño
-  if (b.respondent_count < kMinAnonymityGroup) return std::nullopt; // GDPR/HIPAA
-  return b.after_hours_ratio; // Uso preventivo exclusivo; prohibido en GRAD
-}`,
-        },
+        heading: 'Cortafuegos de privacidad y cumplimiento legal (HIPAA / GDPR)',
+        bullets: [
+          'Agregación mínima obligatoria (n ≥ 10): ningún indicador se muestra para grupos menores a 10 personas, impidiendo identificar individuos.',
+          'Red voluntaria Blue Dot con cero KPIs: la red de apoyo entre pares queda completamente excluida de métricas operativas o de desempeño.',
+          'Uso preventivo exclusivo: los datos agregados de carga y bienestar nunca pueden conectarse con evaluaciones GRAD ni decisiones salariales.',
+        ],
       },
       {
         heading: 'Fuentes de verificación por indicador',

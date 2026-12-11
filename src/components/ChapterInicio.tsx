@@ -2,11 +2,12 @@ import { ArrowRight, BookOpen, Compass, ShieldCheck, TrendingUp } from 'lucide-r
 import {
   BROCHURE_IMAGES,
   CHAPTERS,
-  PROJECT_META,
   type ChapterId,
   type GoogleAccent,
 } from '../data/brochureData';
 import { BrochureImage } from './BrochureImage';
+import { InactionComparator } from './InactionComparator';
+import { DecisionGame } from './DecisionGame';
 
 interface ChapterInicioProps {
   onNavigate: (chapter: ChapterId) => void;
@@ -45,10 +46,7 @@ export function ChapterInicio({ onNavigate, onOpenTopic }: ChapterInicioProps) {
       <section className="grid grid-cols-1 items-stretch gap-7 lg:grid-cols-12">
         <div className="flex flex-col justify-between rounded-3xl border border-[#DADCE0] bg-[#F8F9FA] p-6 sm:p-8 lg:col-span-6">
           <div>
-            <p className="text-xs font-semibold text-[#5F6368]">
-              {PROJECT_META.program}
-            </p>
-            <h1 className="mt-3 text-3xl font-extrabold tracking-tight text-[#202124] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
+            <h1 className="text-3xl font-extrabold tracking-tight text-[#202124] sm:text-4xl lg:text-[2.65rem] lg:leading-[1.12]">
               Continuidad contractual y bienestar en{' '}
               <span className="inline-block">
                 <span className="text-[#4285F4]">G</span>
@@ -89,8 +87,7 @@ export function ChapterInicio({ onNavigate, onOpenTopic }: ChapterInicioProps) {
         <div className="lg:col-span-6">
           <BrochureImage
             src={BROCHURE_IMAGES.heroCampusCpp}
-            alt="Ingenieros de software trabajando con código C++ en un entorno luminoso y equilibrado de Google"
-            caption="Entorno técnico C++ sostenible: foco en entregables, 40 horas semanales y desconexión digital."
+            alt="Equipo de trabajo en un entorno luminoso y equilibrado de Google"
             aspectClass="aspect-[16/10] lg:aspect-auto lg:min-h-[300px]"
             className="h-full"
             priority
@@ -122,18 +119,15 @@ export function ChapterInicio({ onNavigate, onOpenTopic }: ChapterInicioProps) {
         </div>
       </section>
 
-      {/* Hick's Law 3-Path Brochure Hub */}
+      {/* Live 12-Month Inaction vs. Plan Comparator */}
+      <InactionComparator />
+
+      {/* 3-Path Brochure Hub */}
       <section aria-labelledby="hub-heading" className="space-y-5">
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-xs font-semibold text-[#1A73E8]">Navegación enfocada · Ley de Hick</p>
-            <h2 id="hub-heading" className="mt-1 text-2xl font-bold tracking-tight text-[#202124]">
-              Elige un bloque para explorar el folleto
-            </h2>
-          </div>
-          <p className="text-sm text-[#5F6368]">
-            Cada tema resume lo esencial y ofrece botones para profundizar sin saturar la pantalla.
-          </p>
+        <div>
+          <h2 id="hub-heading" className="text-2xl font-bold tracking-tight text-[#202124]">
+            Elige un bloque para explorar el folleto
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
@@ -188,16 +182,15 @@ export function ChapterInicio({ onNavigate, onOpenTopic }: ChapterInicioProps) {
         </div>
       </section>
 
-      {/* Visual Editorial Gallery (C++ & Human-Centered Scenes) */}
+      {/* Interactive 4-Quarter Didactic Executive Game */}
+      <DecisionGame />
+
+      {/* Visual Editorial Gallery */}
       <section aria-labelledby="gallery-heading" className="space-y-4">
-        <div className="flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-          <div>
-            <p className="text-xs font-semibold text-[#1E8E3E]">Recorrido visual e ingeniería C++</p>
-            <h2 id="gallery-heading" className="mt-1 text-2xl font-bold tracking-tight text-[#202124]">
-              Escenas clave del diagnóstico a la escala global
-            </h2>
-          </div>
-          <p className="text-sm text-[#5F6368]">Toca cualquier tarjeta para abrir su lectura detallada.</p>
+        <div>
+          <h2 id="gallery-heading" className="text-2xl font-bold tracking-tight text-[#202124]">
+            Escenas clave del diagnóstico a la escala global
+          </h2>
         </div>
 
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
@@ -205,25 +198,21 @@ export function ChapterInicio({ onNavigate, onOpenTopic }: ChapterInicioProps) {
             {
               img: BROCHURE_IMAGES.burnoutDev,
               title: 'Desgaste y código nocturno',
-              meta: 'Evidencia OMS/OIT · C++ Guard',
               topicId: 'evidencia-biologica',
             },
             {
               img: BROCHURE_IMAGES.architectureCppIso,
-              title: 'Arquitectura modular ISO',
-              meta: '3 capas · C++ & re:Work',
+              title: 'Arquitectura del plan en 3 capas',
               topicId: 'smart-arquitectura',
             },
             {
               img: BROCHURE_IMAGES.teamBalance,
               title: 'Mandos medios y STAR',
-              meta: '40 h · 0 h nuevas de reunión',
               topicId: 'okr-2',
             },
             {
               img: BROCHURE_IMAGES.gradEquity,
               title: 'Equidad GRAD sin cuotas',
-              meta: '0 % cuota · Check-in trimestral',
               topicId: 'okr-3',
             },
           ].map((item) => (
@@ -233,19 +222,24 @@ export function ChapterInicio({ onNavigate, onOpenTopic }: ChapterInicioProps) {
               onClick={() => onOpenTopic(item.topicId)}
               className="group flex flex-col overflow-hidden rounded-2xl border border-[#DADCE0] bg-white text-left transition-colors hover:border-[#1A73E8] focus-visible:outline-[#1A73E8]"
             >
-              <div className="aspect-[4/3] w-full overflow-hidden bg-[#F1F3F4]">
+              <div
+                className={`aspect-[4/3] w-full overflow-hidden ${
+                  item.img === BROCHURE_IMAGES.architectureCppIso ? 'bg-white p-1.5' : 'bg-[#F1F3F4]'
+                }`}
+              >
                 <img
                   src={item.img}
                   alt={item.title}
                   loading="lazy"
                   referrerPolicy="no-referrer"
-                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+                  className={`h-full w-full transition-transform duration-300 group-hover:scale-[1.03] ${
+                    item.img === BROCHURE_IMAGES.architectureCppIso ? 'object-contain' : 'object-cover'
+                  }`}
                 />
               </div>
               <div className="flex flex-1 flex-col justify-between p-4">
                 <div>
-                  <p className="text-xs font-medium text-[#5F6368]">{item.meta}</p>
-                  <h3 className="mt-1 text-sm font-bold text-[#202124] group-hover:text-[#1A73E8]">
+                  <h3 className="text-sm font-bold text-[#202124] group-hover:text-[#1A73E8]">
                     {item.title}
                   </h3>
                 </div>
