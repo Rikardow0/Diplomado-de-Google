@@ -500,15 +500,30 @@ export const DEEP_DIVE_TOPICS: Record<string, DeepDiveTopic> = {
     ],
     sections: [
       {
-        heading: 'Validación SMART (específico, medible, alcanzable, relevante y con plazo)',
+        heading: 'Objetivo General bajo el método S.M.A.R.T. (metas claras y verificables)',
         table: {
-          headers: ['Criterio', 'Aplicación verificada al caso Google LLC'],
+          headers: ['Letra y significado', 'Qué propone el plan en palabras sencillas'],
           rows: [
-            ['Específico (S)', 'Ataca 3 causas raíz: sobrecarga de disponibilidad permanente, desgaste en mandos medios y cuotas forzadas en GRAD (sistema de evaluación).'],
-            ['Medible (M)', 'Rotación crítica < 8,0 % anual y reducción ≥ 25 % en agotamiento laboral (óptimo ≤ 33,0 %) trazable por niveles TML (alta dirección, mandos medios y operativo).'],
-            ['Alcanzable (A)', 'Opera sobre Google Workspace (herramientas de trabajo), Lyra Health (salud mental), gPPO (plan médico) y Googlegeist (encuesta interna) ya financiados; precedentes Adobe (-30 %) y ROWE (trabajo por resultados, -45 %).'],
-            ['Relevante (R)', 'Protege la memoria técnica crítica frente a la fuga de talento en plena carrera de inteligencia artificial y nube.'],
-            ['Con plazo (T)', 'Horizonte de 12 meses: piloto de 3 trimestres más el cuarto trimestre de transferencia y escalamiento global.'],
+            [
+              'S · Específico (¿Qué exactamente vamos a cambiar?)',
+              'Resuelve tres problemas concretos dentro de Google LLC: el exceso de trabajo sin desconexión después de la jornada, el cansancio acumulado de los jefes de equipo intermedios (mandos medios) y las cuotas obligatorias que fuerzan a calificar mal a un porcentaje fijo de empleados en GRAD (el sistema interno de evaluación de desempeño de Google).',
+            ],
+            [
+              'M · Medible (¿Cómo sabremos si funcionó?)',
+              'Se comprueba con dos metas claras: lograr que menos de 8 de cada 100 especialistas clave renuncien voluntariamente al año (hoy salen casi 14 de cada 100) y reducir al menos en una cuarta parte (25 %) el agotamiento laboral severo, revisando los avances por separado en directivos, jefes intermedios y personal operativo.',
+            ],
+            [
+              'A · Alcanzable (¿De verdad se puede lograr?)',
+              'Sí, porque no requiere comprar tecnología nueva: aprovecha herramientas que la empresa ya paga —Google Workspace (correo, chat y calendario de trabajo), Lyra Health (servicio externo de atención psicológica), gPPO (plan médico de la empresa) y Googlegeist (encuesta anual de clima laboral)— y sigue ejemplos ya probados como Adobe (empresa tecnológica que bajó 30 % las renuncias al quitar las cuotas de calificación) y el modelo ROWE (forma de trabajar enfocada en resultados y no en horas de oficina, que redujo las renuncias hasta 45 %).',
+            ],
+            [
+              'R · Relevante (¿Por qué importa tanto ahora?)',
+              'Evita que los ingenieros y expertos más valiosos se vayan a la competencia —llevándose el conocimiento técnico acumulado de la empresa— justo cuando Google compite con mayor fuerza en inteligencia artificial y servicios en la nube.',
+            ],
+            [
+              'T · Con plazo definido (¿En cuánto tiempo se hace?)',
+              'Dura exactamente 12 meses: durante los primeros 9 meses (3 trimestres) se aplica y ajusta en un grupo piloto de 10.000 personas, y en los últimos 3 meses se entrega el manejo a un equipo interno propio para extenderlo a toda la compañía.',
+            ],
           ],
         },
       },
