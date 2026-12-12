@@ -20,12 +20,12 @@ interface ChapterEjecucionProps {
 }
 
 const INACTION_MONTH12_MAP: Record<string, { value: string; note: string }> = {
-  'Rotación voluntaria (roles críticos)': { value: '16,4 %', note: '+2,6 pp de fuga en talento crítico' },
-  'Prevalencia de agotamiento laboral (CIE-11)': { value: '63,0 %', note: 'Desgaste crónico en ascenso' },
-  'Jornada efectiva semanal': { value: '60+ h', note: 'Sobrecarga sostenida y más errores' },
-  'Mensajería fuera de horario': { value: '34,0 %', note: 'Disponibilidad permanente sin recuperación' },
-  'Cuota forzada baja en GRAD (evaluación)': { value: '6,0 %', note: 'Competencia interna y desconfianza' },
-  'Percepción de justicia evaluativa': { value: '42,0 %', note: 'Mayor conflictividad y rotación' },
+  'Renuncias voluntarias de expertos clave': { value: '16,4 %', note: 'Sube 2,6 puntos porcentuales la fuga de talento' },
+  'Agotamiento laboral severo': { value: '63,0 %', note: 'El cansancio extremo sigue empeorando' },
+  'Horas trabajadas a la semana': { value: '60+ h', note: 'Exceso constante de horas y más errores' },
+  'Mensajes de trabajo fuera de horario': { value: '34,0 %', note: 'Mensajes de noche sin tiempo para descansar' },
+  'Cuota obligatoria de mala nota en GRAD': { value: '6,0 %', note: 'Miedo, competencia interna y desconfianza' },
+  'Personas que sienten evaluaciones justas': { value: '42,0 %', note: 'Más malestar y más renuncias' },
 };
 
 export function ChapterEjecucion({ onOpenTopic }: ChapterEjecucionProps) {
@@ -102,13 +102,13 @@ export function ChapterEjecucion({ onOpenTopic }: ChapterEjecucionProps) {
             <div className="rounded-2xl border border-[#DADCE0] bg-white p-4">
               <p className="font-display text-2xl font-extrabold text-[#1E8E3E] tabular-nums">10.000</p>
               <p className="mt-0.5 text-xs text-[#5F6368]">
-                Colaboradores en la cohorte piloto (~1.000 equipos y 1.000 líderes).
+                Personas en el grupo piloto (~1.000 equipos y 1.000 jefes intermedios).
               </p>
             </div>
             <div className="rounded-2xl border border-[#DADCE0] bg-white p-4">
               <p className="font-display text-2xl font-extrabold text-[#202124] tabular-nums">USD 0 en equipos</p>
               <p className="mt-0.5 text-xs text-[#5F6368]">
-                Sin compra de equipos ni programas informáticos nuevos; pago en 4 hitos verificables.
+                Sin comprar computadores ni programas nuevos; se paga en 4 etapas comprobadas.
               </p>
             </div>
           </div>
@@ -294,7 +294,7 @@ export function ChapterEjecucion({ onOpenTopic }: ChapterEjecucionProps) {
                       : 'text-[#3C4043] hover:bg-white/70'
                   }`}
                 >
-                  {q.id} · {q.budgetPct} %
+                  {q.id === 'T1' ? 'Trim. 1' : q.id === 'T2' ? 'Trim. 2' : q.id === 'T3' ? 'Trim. 3' : 'Trim. 4'} · {q.budgetPct} %
                 </button>
               );
             })}
@@ -306,7 +306,7 @@ export function ChapterEjecucion({ onOpenTopic }: ChapterEjecucionProps) {
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <div>
                 <p className="text-xs font-semibold text-[#1A73E8]">
-                  {activeQuarter.id} · {activeQuarter.months}
+                  {activeQuarter.months}
                 </p>
                 <h3 className="text-lg font-bold text-[#202124]">{activeQuarter.phaseName}</h3>
               </div>
@@ -329,7 +329,7 @@ export function ChapterEjecucion({ onOpenTopic }: ChapterEjecucionProps) {
 
           <div className="flex flex-col justify-between gap-4 rounded-2xl border border-[#DADCE0] bg-white p-5 lg:col-span-5">
             <div>
-              <p className="text-xs font-semibold text-[#B06000]">Puerta de control obligatoria</p>
+              <p className="text-xs font-semibold text-[#B06000]">Revisión obligatoria para avanzar</p>
               <h4 className="mt-1 text-base font-bold text-[#202124]">{activeQuarter.gateTitle}</h4>
               <p className="mt-2 text-xs leading-relaxed text-[#5F6368]">
                 {activeQuarter.gateCriteria}
@@ -459,17 +459,16 @@ export function ChapterEjecucion({ onOpenTopic }: ChapterEjecucionProps) {
             </h2>
             <ul className="mt-4 space-y-3 text-sm leading-relaxed text-[#E8EAED]">
               <li>
-                <strong className="text-white">El problema es de diseño, no de dinero:</strong>{' '}
-                recuperar el contrato psicológico protege el talento en IA.
+                <strong className="text-white">El problema es cómo se trabaja, no falta de dinero:</strong>{' '}
+                recuperar la confianza protege al talento clave en inteligencia artificial.
               </li>
               <li>
-                <strong className="text-white">El plan se paga solo:</strong> 33 retenciones cubren
-                USD 5 M; la meta evita 180 salidas críticas.
+                <strong className="text-white">El plan se paga solo:</strong> evitar 33 renuncias ya cubre
+                los USD 5 M; la meta evita 180 renuncias clave.
               </li>
               <li>
-                <strong className="text-white">Medir sin vigilar:</strong> datos agregados por
-                niveles TML (alta dirección, mandos medios y operativo, n ≥ 10) sin uso punitivo
-                blindan la confianza.
+                <strong className="text-white">Medir sin vigilar:</strong> datos anónimos en grupos de al
+                menos 10 personas (directivos, jefes y operativo), nunca usados para castigar.
               </li>
             </ul>
           </div>

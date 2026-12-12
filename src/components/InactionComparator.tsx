@@ -21,7 +21,7 @@ export function InactionComparator() {
             ¿Qué pasa si no actuamos o si aplicamos el plan?
           </h2>
           <p className="mt-1 text-sm text-[#5F6368]">
-            Desliza el horizonte de meses para comparar el impacto proyectado en la cohorte de 10.000 colaboradores.
+            Desliza los meses para comparar lo que pasa en el grupo piloto de 10.000 personas si no se hace nada o si se aplica el plan.
           </p>
         </div>
 
@@ -105,7 +105,7 @@ export function InactionComparator() {
 
             <div>
               <div className="flex justify-between text-xs font-semibold text-[#202124]">
-                <span>Índice de agotamiento laboral (CIE-11)</span>
+                <span>Agotamiento laboral severo</span>
                 <span className="text-[#D93025] tabular-nums">
                   {formatSpanishPercent(data.inaction.burnoutPercent)}
                 </span>
@@ -172,7 +172,7 @@ export function InactionComparator() {
 
             <div>
               <div className="flex justify-between text-xs font-semibold text-[#202124]">
-                <span>Índice de agotamiento laboral (CIE-11)</span>
+                <span>Agotamiento laboral severo</span>
                 <span className="text-[#1E8E3E] tabular-nums">
                   {formatSpanishPercent(data.withPlan.burnoutPercent)}
                 </span>

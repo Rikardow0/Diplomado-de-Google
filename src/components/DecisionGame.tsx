@@ -151,10 +151,11 @@ export function DecisionGame() {
         {GAME_SCENARIOS.map((sc, idx) => {
           const isDone = finished || idx < stepIndex;
           const isCurrent = !finished && idx === stepIndex;
+          const qLabel = `Trimestre ${idx + 1}`;
           return (
             <div
               key={sc.quarter}
-              className={`rounded-xl px-3 py-2 text-center text-xs font-bold transition-colors ${
+              className={`rounded-xl px-2 py-2 text-center text-xs font-bold transition-colors ${
                 isCurrent
                   ? 'bg-[#1A73E8] text-white'
                   : isDone
@@ -162,7 +163,7 @@ export function DecisionGame() {
                     : 'bg-[#F1F3F4] text-[#5F6368]'
               }`}
             >
-              {sc.quarter}
+              {qLabel}
             </div>
           );
         })}
@@ -172,7 +173,7 @@ export function DecisionGame() {
       {!finished && currentScenario ? (
         <div className="mt-5 rounded-2xl border border-[#E8EAED] bg-[#F8F9FA] p-4 sm:p-6">
           <p className="text-xs font-bold text-[#1A73E8]">
-            Decisión {stepIndex + 1} de {GAME_SCENARIOS.length} · {currentScenario.quarter}
+            Decisión {stepIndex + 1} de {GAME_SCENARIOS.length} · Trimestre {stepIndex + 1}
           </p>
           <h3 className="mt-1 text-lg font-bold text-[#202124]">{currentScenario.title}</h3>
           <p className="mt-1.5 text-sm leading-relaxed text-[#3C4043]">
@@ -237,7 +238,7 @@ export function DecisionGame() {
                   ) : (
                     <span className="inline-flex items-center gap-1 text-[#8C4A00]">
                       <ShieldAlert className="h-4 w-4" aria-hidden="true" />
-                      Medida paliativa de corto alcance
+                      Solución temporal que no arregla la raíz
                     </span>
                   )}
                   <span className="font-mono text-[#5F6368] tabular-nums">

@@ -19,78 +19,78 @@ const SYMPTOM_SCENARIOS: Record<
   }
 > = {
   hoy: {
-    footnote: '57 % reporta agotamiento laboral (Ipsos 2026) · 80 % carga pesada (Deloitte 2025)',
+    footnote: '57 % siente agotamiento laboral (Ipsos 2026) · 8 de cada 10 sienten carga pesada (Deloitte 2025)',
     items: [
       {
         num: '01',
-        title: 'Sobrecarga',
-        detail: '60 h semanales, presencialidad rígida y mandos medios comprimidos.',
+        title: 'Exceso de trabajo',
+        detail: 'Semanas de 60 horas, oficina obligatoria y pocos jefes para demasiados equipos.',
         accent: 'text-[#D93025]',
         surface: 'bg-[#F8F9FA]',
       },
       {
         num: '02',
-        title: 'Incertidumbre',
-        detail: 'Cuota baja de 6 % en GRAD (evaluación) y más de 70.000 salidas voluntarias.',
+        title: 'Miedo e incertidumbre',
+        detail: 'Regla obligatoria de calificar mal al 6 % en GRAD (evaluación) y más de 70.000 salidas voluntarias.',
         accent: 'text-[#B06000]',
         surface: 'bg-[#F8F9FA]',
       },
       {
         num: '03',
-        title: 'Conflicto colectivo',
-        detail: '4.500 firmas por estabilidad y acceso sindical en Reino Unido y Google DeepMind (división de IA).',
+        title: 'Reclamos de trabajadores',
+        detail: '4.500 firmas pidiendo estabilidad laboral y acuerdos sindicales en Reino Unido y Google DeepMind (área de IA).',
         accent: 'text-[#1A73E8]',
         surface: 'bg-[#F8F9FA]',
       },
     ],
   },
   inaccion: {
-    footnote: 'Proyección a 12 meses sin intervención: ~465 salidas críticas y USD 144,5 M en reemplazos.',
+    footnote: 'Si no se hace nada en 12 meses: se irán ~465 expertos clave y costará USD 144,5 M reemplazarlos.',
     items: [
       {
         num: '+52 %',
-        title: 'Desgaste crónico',
-        detail: 'El agotamiento laboral escala a 52,5 % y el rendimiento cae en equipos de IA.',
+        title: 'Cansancio extremo',
+        detail: 'El agotamiento sube a 52,5 % y baja la calidad del trabajo en los equipos de IA.',
         accent: 'text-[#A50E0E]',
         surface: 'bg-[#FCE8E6]/65',
       },
       {
         num: '16,4 %',
         title: 'Fuga de talento',
-        detail: 'La rotación en roles críticos sube y erosiona el conocimiento técnico.',
+        detail: 'Renuncian más especialistas clave y se pierde conocimiento valioso.',
         accent: 'text-[#A50E0E]',
         surface: 'bg-[#FCE8E6]/65',
       },
       {
         num: '17 %',
-        title: 'Fractura interna',
-        detail: 'El compromiso gerencial cae aún más y escalan las disputas colectivas.',
+        title: 'Desconfianza interna',
+        detail: 'Cae aún más la motivación de los jefes y crecen los conflictos laborales.',
         accent: 'text-[#A50E0E]',
         surface: 'bg-[#FCE8E6]/65',
       },
     ],
   },
   plan: {
-    footnote: 'Proyección Mes 12 con el plan: 180 salidas críticas evitadas y retorno estándar 11,19×.',
+    footnote: 'Resultado al mes 12 con el plan: 180 renuncias clave evitadas y 11,19 veces más ahorro que inversión.',
     items: [
       {
         num: '40 h',
-        title: 'Carga sostenible',
-        detail: 'Protocolo STAR (transformación del trabajo), ≤ 3 objetivos y agotamiento en ≤ 33,0 %.',
+        title: 'Horario sano',
+        detail: 'Trabajo por resultados (protocolo STAR), máximo 3 metas y agotamiento en 33 % o menos.',
         accent: 'text-[#137333]',
         surface: 'bg-[#E6F4EA]/65',
       },
       {
         num: '< 8 %',
-        title: 'Estabilidad real',
-        detail: 'GRAD (evaluación) sin cuota (0 %), seguimiento formativo y retención de especialistas.',
+        title: 'Equipos estables',
+        detail: 'Cero cuota obligatoria de mala nota en GRAD (evaluación), charlas de apoyo y menos renuncias.',
         accent: 'text-[#137333]',
         surface: 'bg-[#E6F4EA]/65',
       },
       {
         num: '≥ 75 %',
-        title: 'Confianza restaurada',
-        detail: 'Equidad en Googlegeist (encuesta interna), apoyo a líderes y medición anónima por niveles.',
+        title: 'Confianza recuperada',
+        detail: 'Trato justo en Googlegeist (encuesta interna), apoyo a jefes y medición anónima por niveles.',
         accent: 'text-[#137333]',
         surface: 'bg-[#E6F4EA]/65',
       },
@@ -115,13 +115,14 @@ export function ChapterDiagnostico({ onOpenTopic, onNavigate }: ChapterDiagnosti
     <div className="space-y-10">
       {/* Chapter Intro */}
       <header className="space-y-2">
-        <p className="text-xs font-semibold text-[#D93025]">Capítulo 01 · Diagnóstico y Restricciones</p>
+        <p className="text-xs font-semibold text-[#D93025]">Capítulo 01 · Qué está pasando hoy</p>
         <h1 className="text-2xl font-extrabold tracking-tight text-[#202124] sm:text-3xl lg:text-4xl">
           La crisis no es de dinero: es de confianza
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-[#5F6368]">
-          Con ingresos de USD 127.577 millones en el 3.er trimestre de 2026 y 204.757 empleados, Google LLC
-          enfrenta una fractura del contrato psicológico que acelera el desgaste y la fuga de especialistas.
+          Aunque Google LLC tuvo ingresos récord de USD 127.577 millones en el 3.er trimestre de 2026 y
+          cuenta con 204.757 empleados, la confianza laboral se rompió y eso está disparando el
+          cansancio y la renuncia de especialistas clave.
         </p>
       </header>
 
@@ -292,13 +293,13 @@ export function ChapterDiagnostico({ onOpenTopic, onNavigate }: ChapterDiagnosti
 
               <div className="grid grid-cols-2 gap-3 pt-1">
                 <div className="rounded-xl border border-[#DADCE0] bg-white p-3">
-                  <p className="text-xs text-[#5F6368]">Riesgo ACV</p>
+                  <p className="text-xs text-[#5F6368]">Riesgo derrame (ACV)</p>
                   <p className="mt-0.5 font-display text-xl font-bold text-[#D93025] tabular-nums">
                     +{evaluation.strokeRiskDeltaPercent} %
                   </p>
                 </div>
                 <div className="rounded-xl border border-[#DADCE0] bg-white p-3">
-                  <p className="text-xs text-[#5F6368]">Cardiopatía</p>
+                  <p className="text-xs text-[#5F6368]">Riesgo al corazón</p>
                   <p className="mt-0.5 font-display text-xl font-bold text-[#B06000] tabular-nums">
                     +{evaluation.cardiacRiskDeltaPercent} %
                   </p>
@@ -364,17 +365,17 @@ export function ChapterDiagnostico({ onOpenTopic, onNavigate }: ChapterDiagnosti
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold text-[#B06000]">
               <ShieldAlert className="h-4 w-4" aria-hidden="true" />
-              <span>Marco de restricciones</span>
+              <span>Reglas que nos guían</span>
             </div>
             <h2 className="mt-2 text-xl font-bold text-[#202124]">
-              Cuatro marcos delimitan el plan
+              Cuatro límites que el plan respeta siempre
             </h2>
             <div className="mt-4 grid grid-cols-2 gap-3">
               {[
-                { name: 'Biológico', desc: 'Techo 40 h (máx. 48 h) y descanso ≥ 11 h.' },
-                { name: 'Organizacional', desc: 'Google re:Work (prácticas): ≤ 3 objetivos sin vínculo salarial.' },
-                { name: 'Seguridad ISO', desc: 'ISO 45001 y 45003: arreglar el trabajo.' },
-                { name: 'Legal global', desc: 'OIT, UE, Ley 2101, HIPAA (salud) y GDPR (datos).' },
+                { name: 'Salud humana', desc: 'Semana de 40 h (máx. 48 h) y mínimo 11 h de descanso diario.' },
+                { name: 'Forma de trabajar', desc: 'Máximo 3 metas por equipo sin ligarlas al salario ni castigos.' },
+                { name: 'Normas ISO', desc: 'ISO 45001 y 45003: arreglar el trabajo, no culpar al trabajador.' },
+                { name: 'Leyes y privacidad', desc: 'Desconexión laboral y datos anónimos (leyes HIPAA y GDPR).' },
               ].map((m) => (
                 <div key={m.name} className="rounded-2xl bg-[#F8F9FA] p-3.5">
                   <h3 className="text-sm font-bold text-[#202124]">{m.name}</h3>
@@ -389,7 +390,7 @@ export function ChapterDiagnostico({ onOpenTopic, onNavigate }: ChapterDiagnosti
             onClick={() => onOpenTopic('marco-restricciones')}
             className="mt-6 flex min-h-[44px] w-full items-center justify-between rounded-xl bg-[#F8F9FA] px-4 py-2.5 text-sm font-semibold text-[#202124] transition-colors hover:bg-[#FEF7E0] hover:text-[#8C4A00]"
           >
-            <span>Abrir matriz completa de restricciones</span>
+            <span>Ver las 4 reglas completas</span>
             <ArrowRight className="h-4 w-4" aria-hidden="true" />
           </button>
         </article>

@@ -59,8 +59,8 @@ export function ChapterInicio({ onNavigate, onOpenTopic }: ChapterInicioProps) {
               LLC
             </h1>
             <p className="mt-4 max-w-xl text-base leading-relaxed text-[#3C4043]">
-              Plan de mejora en Gestión del Talento Humano a 12 meses para estabilizar perfiles críticos,
-              revertir el desgaste ocupacional y reconstruir la confianza sin frenar la ingeniería.
+              Plan práctico a 12 meses para cuidar el bienestar de los equipos, evitar que se vayan los
+              especialistas clave y recuperar la confianza sin frenar el trabajo técnico.
             </p>
           </div>
 
@@ -79,7 +79,7 @@ export function ChapterInicio({ onNavigate, onOpenTopic }: ChapterInicioProps) {
               className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 rounded-xl border border-[#DADCE0] bg-white px-5 py-3 text-sm font-semibold text-[#202124] transition-colors hover:bg-[#F1F3F4] active:scale-[0.98] whitespace-nowrap shrink-0 sm:w-auto"
             >
               <BookOpen className="h-4 w-4 text-[#1A73E8]" aria-hidden="true" />
-              <span>Leer contexto ejecutivo</span>
+              <span>Entender el problema</span>
             </button>
           </div>
         </div>
@@ -98,24 +98,24 @@ export function ChapterInicio({ onNavigate, onOpenTopic }: ChapterInicioProps) {
       {/* Full-width 4-metric Executive Strip */}
       <section aria-label="Cifras clave del proyecto" className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
         <div className="rounded-2xl border border-[#DADCE0] bg-white p-4 sm:p-5">
-          <p className="text-xs font-medium text-[#5F6368]">Horizonte</p>
+          <p className="text-xs font-medium text-[#5F6368]">Duración</p>
           <p className="mt-1 font-display text-2xl font-bold text-[#1A73E8] tabular-nums sm:text-3xl">12 meses</p>
-          <p className="mt-1 text-xs text-[#5F6368]">3 trimestres piloto y escala en el 4.º</p>
+          <p className="mt-1 text-xs text-[#5F6368]">9 meses piloto y expansión global</p>
         </div>
         <div className="rounded-2xl border border-[#DADCE0] bg-white p-4 sm:p-5">
-          <p className="text-xs font-medium text-[#5F6368]">Meta rotación crítica</p>
+          <p className="text-xs font-medium text-[#5F6368]">Meta de renuncias clave</p>
           <p className="mt-1 font-display text-2xl font-bold text-[#D93025] tabular-nums sm:text-3xl">&lt; 8,0 %</p>
-          <p className="mt-1 text-xs text-[#5F6368]">Desde línea base de 13,8 %</p>
+          <p className="mt-1 text-xs text-[#5F6368]">Hoy renuncia el 13,8 % al año</p>
         </div>
         <div className="rounded-2xl border border-[#DADCE0] bg-white p-4 sm:p-5">
-          <p className="text-xs font-medium text-[#5F6368]">Presupuesto operativo</p>
+          <p className="text-xs font-medium text-[#5F6368]">Presupuesto anual</p>
           <p className="mt-1 font-display text-2xl font-bold text-[#B06000] tabular-nums sm:text-3xl">USD 5 M</p>
-          <p className="mt-1 text-xs text-[#5F6368]">Sin compra de equipos · 10.000 personas</p>
+          <p className="mt-1 text-xs text-[#5F6368]">Sin comprar equipos · 10.000 personas</p>
         </div>
         <div className="rounded-2xl border border-[#DADCE0] bg-white p-4 sm:p-5">
-          <p className="text-xs font-medium text-[#5F6368]">Retorno estándar</p>
+          <p className="text-xs font-medium text-[#5F6368]">Ahorro frente al gasto</p>
           <p className="mt-1 font-display text-2xl font-bold text-[#1E8E3E] tabular-nums sm:text-3xl">11,19×</p>
-          <p className="mt-1 text-xs text-[#5F6368]">Equilibrio con 33 retenciones</p>
+          <p className="mt-1 text-xs text-[#5F6368]">Se paga solo reteniendo 33 personas</p>
         </div>
       </section>
 

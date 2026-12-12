@@ -116,23 +116,23 @@ export function evaluateStrategyLevers(levers: StrategyLevers): StrategySimulati
 
   const activeCount = [levers.star40h, levers.leaderSupportIso, levers.gradNoQuota].filter(Boolean).length;
 
-  let statusLabel = 'Sin intervención · Riesgo crítico';
-  let warningNote = 'Sin los pilares activos, la rotación crítica escala a 16,4 % y el agotamiento laboral supera el 52 %.';
+  let statusLabel = 'Sin plan · Riesgo alto';
+  let warningNote = 'Si no se activa ningún objetivo, las renuncias de expertos suben a 16,4 % y el agotamiento pasa del 52 %.';
 
   if (activeCount === 3) {
-    statusLabel = 'Plan completo · Todas las metas SMART (específicas, medibles, alcanzables, relevantes y con plazo) cumplidas';
-    warningNote = 'Los tres pilares se refuerzan entre sí: rotación < 8 %, agotamiento laboral en 33 % y equidad ≥ 75 %.';
+    statusLabel = 'Plan completo · Todas las metas cumplidas';
+    warningNote = 'Los tres objetivos se ayudan entre sí: renuncias bajo 8 %, agotamiento en 33 % y trato justo arriba del 75 %.';
   } else if (activeCount === 2) {
     const missing = !levers.star40h
-      ? 'sin el tope de 40 horas y 3 objetivos (OKR) persiste la fatiga operativa'
+      ? 'sin el horario de 40 horas y el tope de 3 metas el cansancio diario continúa'
       : !levers.leaderSupportIso
-        ? 'sin apoyo a mandos medios el desgaste sigue filtrándose en cascada'
-        : 'sin eliminar la cuota del 6 % en GRAD (sistema de evaluación de Google) la confianza y colaboración quedan incompletas';
-    statusLabel = 'Implementación parcial · Brecha abierta';
-    warningNote = `Avance importante, pero ${missing}.`;
+        ? 'sin apoyar a los jefes intermedios el estrés se sigue contagiando a los equipos'
+        : 'sin quitar la cuota obligatoria de reprobar al 6 % en GRAD (evaluación) no vuelve la confianza';
+    statusLabel = 'Plan incompleto · Falta una pieza';
+    warningNote = `Hay avances importantes, pero ${missing}.`;
   } else if (activeCount === 1) {
-    statusLabel = 'Medida aislada · Insuficiente';
-    warningNote = 'Un solo pilar no logra revertir la fractura del contrato psicológico ni frenar las salidas críticas.';
+    statusLabel = 'Medida suelta · No alcanza';
+    warningNote = 'Un solo objetivo aislado no logra devolver la confianza ni frenar las renuncias de especialistas.';
   }
 
   return {
@@ -239,91 +239,91 @@ export const GAME_SCENARIOS: GameScenario[] = [
       },
       {
         id: 'q2-inaction',
-        label: 'Conservar la cuota del 6 % ligada a objetivos',
-        summary: 'Mantener el esquema punitivo actual para filtrar bajo desempeño.',
+        label: 'Conservar la cuota del 6 % ligada a metas',
+        summary: 'Seguir obligando a calificar mal al 6 % del equipo cada ciclo.',
         alignment: 'inaction',
         delta: { trust: -15, health: -10, retention: -14, delivery: -5, savingsM: -7.0 },
         feedback:
-          'La cuota forzada castiga la colaboración entre áreas y alimenta peticiones colectivas por inestabilidad.',
+          'Obligar a reprobar siempre a un 6 % rompe la colaboración entre equipos y aumenta los reclamos laborales.',
       },
       {
         id: 'q2-palliative',
         label: 'Aplazar las evaluaciones medio año',
-        summary: 'Posponer la decisión sin reformar el criterio de calificación.',
+        summary: 'Dejar el cambio para después sin arreglar la regla injusta.',
         alignment: 'palliative',
         delta: { trust: -5, health: -2, retention: -6, delivery: -3, savingsM: -2.0 },
         feedback:
-          'Aplazar no elimina la incertidumbre del contrato psicológico; los especialistas siguen evaluando ofertas externas.',
+          'Aplazar no devuelve la confianza: los especialistas siguen buscando ofertas en otras empresas.',
       },
     ],
   },
   {
     quarter: 'T3',
-    title: 'Compresión de mandos medios (-35 % líderes)',
+    title: 'Pocos jefes intermedios (-35 % gerentes)',
     situation:
-      'Tras los recortes, los gerentes tienen 3 veces más riesgo de agotamiento laboral y solo 22 % de compromiso según Gallup (consultora global). ¿Cómo intervienes?',
+      'Después de los recortes, los jefes tienen 3 veces más agotamiento y solo 22 % de motivación según Gallup (encuestadora global). ¿Qué decides?',
     choices: [
       {
         id: 'q3-inaction',
-        label: 'Agregar juntas semanales de control',
-        summary: 'Supervisar más de cerca el avance de cada equipo.',
+        label: 'Agregar reuniones semanales de control',
+        summary: 'Vigilar más de cerca a cada equipo sumando más juntas.',
         alignment: 'inaction',
         delta: { trust: -10, health: -14, retention: -10, delivery: -6, savingsM: -6.0 },
         feedback:
-          'Sumar burocracia multiplica el desgaste en cascada de los mandos medios hacia toda la operación.',
+          'Sumar más reuniones agota aún más a los jefes y termina contagiando el cansancio a todos los equipos.',
       },
       {
         id: 'q3-palliative',
-        label: 'Enviar cápsulas grabadas de atención plena',
-        summary: 'Capacitación individual sin aliviar el alcance de los equipos.',
+        label: 'Enviar videos grabados de relajación',
+        summary: 'Dar consejos sueltos sin bajar la carga real de trabajo.',
         alignment: 'palliative',
         delta: { trust: -2, health: 2, retention: -3, delivery: 0, savingsM: -1.5 },
         feedback:
-          'La norma ISO 45003 exige arreglar el trabajo antes que entrenar resistencia individual; los cursos aislados no bastan.',
+          'La norma ISO 45003 (salud mental en el trabajo) enseña a arreglar el exceso de carga primero; los videos sueltos no bastan.',
       },
       {
         id: 'q3-plan',
-        label: 'Asesores en objetivos + 0 h nuevas de reunión',
-        summary: 'Respaldo experto a líderes y redistribución limpia de carga.',
+        label: '15 asesores de apoyo + cero reuniones nuevas',
+        summary: 'Ayudar a los jefes a repartir bien las tareas sin inventar juntas.',
         alignment: 'plan',
         delta: { trust: 14, health: 15, retention: 12, delivery: 4, savingsM: 12.5 },
         feedback:
-          'Acertado: acompañar al mando medio sin añadir juntas eleva su compromiso y protege a 10.000 colaboradores.',
+          'Muy bien: acompañar a los jefes sin crear burocracia sube su motivación y protege a las 10.000 personas del piloto.',
       },
     ],
   },
   {
     quarter: 'T4',
-    title: 'Auditoría final y escalamiento global',
+    title: 'Revisión final y expansión a toda la empresa',
     situation:
-      'La junta directiva pide evidencia auditable para escalar a los 204.757 empleados de Alphabet cumpliendo HIPAA (privacidad médica de EE. UU.) y GDPR (protección de datos europea).',
+      'La junta directiva pide pruebas claras para llevar el plan a los 204.757 empleados de Alphabet respetando las leyes HIPAA (privacidad médica) y GDPR (protección de datos).',
     choices: [
       {
         id: 'q4-plan',
-        label: 'Tablero agregado por niveles TML (n ≥ 10) sin uso punitivo',
-        summary: 'Norma ISO 30414:2025 anónima por grupo, protegiendo la privacidad médica.',
+        label: 'Tablero anónimo por niveles (grupos de 10 o más) sin castigos',
+        summary: 'Reporte ISO 30414 sin nombres propios y cuidando la privacidad médica.',
         alignment: 'plan',
         delta: { trust: 11, health: 10, retention: 10, delivery: 3, savingsM: 10.9 },
         feedback:
-          'Cierre impecable: medir sin vigilar blinda el cumplimiento legal, consolida la confianza y valida el retorno de 11,19 veces la inversión.',
+          'Excelente cierre: medir sin vigilar cumple la ley, mantiene la confianza y comprueba el ahorro de 11,19 veces lo invertido.',
       },
       {
         id: 'q4-inaction',
-        label: 'Reportes individuales de estrés por persona',
-        summary: 'Exigir métricas con nombre propio a Lyra Health (salud mental) y Google Workspace (herramientas de trabajo).',
+        label: 'Pedir reportes de estrés con nombre propio',
+        summary: 'Exigir listas individuales a Lyra Health (psicólogos) y Google Workspace (correo y chat).',
         alignment: 'inaction',
         delta: { trust: -20, health: -12, retention: -15, delivery: -4, savingsM: -10.0 },
         feedback:
-          'Incumple HIPAA (privacidad médica) y GDPR (protección de datos), y destruye el contrato psicológico: nadie usará programas de bienestar bajo vigilancia.',
+          'Viola las leyes HIPAA y GDPR y destruye la confianza: nadie pediría ayuda psicológica si siente que lo están vigilando.',
       },
       {
         id: 'q4-palliative',
-        label: 'Omitir mediciones para evitar roces',
-        summary: 'Escalar el programa sin tablero de resultados.',
+        label: 'No medir nada para evitar molestias',
+        summary: 'Ampliar el programa sin revisar si funcionó.',
         alignment: 'palliative',
         delta: { trust: 0, health: 2, retention: -5, delivery: -4, savingsM: -2.5 },
         feedback:
-          'Sin signos vitales bajo la norma ISO 30414, la dirección financiera no puede verificar el retorno ni sostener el presupuesto en el cuarto trimestre.',
+          'Sin datos claros de avance, finanzas no puede comprobar el ahorro ni aprobar el presupuesto para toda la empresa.',
       },
     ],
   },

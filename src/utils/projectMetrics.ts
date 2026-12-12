@@ -79,13 +79,13 @@ export function evaluateWorkweekRisk(rawHours: number): WorkweekEvaluation {
     return {
       hours,
       tier: 'optimo',
-      tierLabel: 'Zona fisiológica óptima',
+      tierLabel: 'Horario saludable ideal',
       productivityIndex: 100,
       strokeRiskDeltaPercent: 0,
       cardiacRiskDeltaPercent: 0,
-      complianceStatus: 'Cumple el protocolo STAR (transformación del trabajo) y el límite ordinario de 40 h',
+      complianceStatus: 'Cumple el trabajo por resultados (protocolo STAR) y la semana normal de 40 horas',
       summary:
-        'Máxima precisión cognitiva, recuperación nocturna garantizada (≥ 11 h) y sostenibilidad contractual a largo plazo.',
+        'La mente trabaja clara y con precisión, se descansa bien cada noche (mínimo 11 h) y la gente quiere quedarse en el equipo.',
     };
   }
 
@@ -94,13 +94,13 @@ export function evaluateWorkweekRisk(rawHours: number): WorkweekEvaluation {
     return {
       hours,
       tier: 'precaucion',
-      tierLabel: 'Tope excepcional controlado',
+      tierLabel: 'Tope máximo solo para emergencias',
       productivityIndex: 100 - prodDrop,
       strokeRiskDeltaPercent: Math.round(((hours - 40) / 15) * 18),
       cardiacRiskDeltaPercent: Math.round(((hours - 40) / 15) * 9),
-      complianceStatus: 'Dentro del máximo excepcional europeo (48 h) con alerta preventiva',
+      complianceStatus: 'Dentro del máximo permitido por ley europea (48 h) pero con alerta preventiva',
       summary:
-        'Tolerable solo en ventanas excepcionales; requiere revisión por pares tras 8 h continuas y compensación inmediata.',
+        'Solo aceptable en emergencias cortas; requiere que otro compañero revise el trabajo tras 8 horas seguidas y devolver tiempo libre.',
     };
   }
 
@@ -109,13 +109,13 @@ export function evaluateWorkweekRisk(rawHours: number): WorkweekEvaluation {
     return {
       hours,
       tier: 'precaucion',
-      tierLabel: 'Rendimiento decreciente',
+      tierLabel: 'Cada hora extra rinde menos',
       productivityIndex: Math.max(58, 100 - prodDrop),
       strokeRiskDeltaPercent: 24,
       cardiacRiskDeltaPercent: 12,
-      complianceStatus: 'Supera el tope excepcional de 48 h · Requiere escalamiento',
+      complianceStatus: 'Supera el límite máximo de 48 horas · Se debe repartir el trabajo',
       summary:
-        'Pencavel (2015): tras 49–50 horas semanales la producción marginal por hora deja de crecer y aumentan los errores.',
+        'Estudio de Pencavel (2015): después de 49 a 50 horas a la semana trabajar más horas no produce mejores resultados y aumentan los errores.',
     };
   }
 
@@ -125,13 +125,13 @@ export function evaluateWorkweekRisk(rawHours: number): WorkweekEvaluation {
   return {
     hours,
     tier: 'critico',
-    tierLabel: 'Sobrecarga crítica (riesgo alto)',
+    tierLabel: 'Sobrecarga peligrosa (riesgo alto)',
     productivityIndex: Math.round(productivityIndex),
     strokeRiskDeltaPercent: 35,
     cardiacRiskDeltaPercent: 17,
-    complianceStatus: 'Incumple el marco biológico y legal · Alto riesgo de agotamiento laboral (CIE-11)',
+    complianceStatus: 'Rompe los límites de salud y ley laboral · Riesgo muy alto de agotamiento',
     summary:
-      'OMS/OIT (2021): ≥ 55 h/semana eleva +35 % el riesgo de ACV y +17 % la cardiopatía isquémica; Pencavel confirma caída brusca de productividad.',
+      'OMS y OIT (2021): trabajar 55 horas o más a la semana sube 35 % el riesgo de derrame cerebral (ACV) y 17 % el de enfermedad grave del corazón, además de hundir la calidad del trabajo.',
   };
 }
 
