@@ -117,17 +117,17 @@ export function evaluateStrategyLevers(levers: StrategyLevers): StrategySimulati
   const activeCount = [levers.star40h, levers.leaderSupportIso, levers.gradNoQuota].filter(Boolean).length;
 
   let statusLabel = 'Sin intervención · Riesgo crítico';
-  let warningNote = 'Sin los pilares activos, la rotación crítica escala a 16,4 % y el burnout supera 52 %.';
+  let warningNote = 'Sin los pilares activos, la rotación crítica escala a 16,4 % y el agotamiento laboral supera el 52 %.';
 
   if (activeCount === 3) {
-    statusLabel = 'Plan completo · Todas las metas SMART cumplidas';
-    warningNote = 'Los tres pilares se refuerzan entre sí: rotación < 8 %, burnout en 33 % y equidad ≥ 75 %.';
+    statusLabel = 'Plan completo · Todas las metas SMART (específicas, medibles, alcanzables, relevantes y con plazo) cumplidas';
+    warningNote = 'Los tres pilares se refuerzan entre sí: rotación < 8 %, agotamiento laboral en 33 % y equidad ≥ 75 %.';
   } else if (activeCount === 2) {
     const missing = !levers.star40h
-      ? 'sin el tope de 40 h y 3 OKR persiste la fatiga operativa'
+      ? 'sin el tope de 40 horas y 3 objetivos (OKR) persiste la fatiga operativa'
       : !levers.leaderSupportIso
         ? 'sin apoyo a mandos medios el desgaste sigue filtrándose en cascada'
-        : 'sin eliminar la cuota del 6 % en GRAD la confianza y colaboración quedan incompletas';
+        : 'sin eliminar la cuota del 6 % en GRAD (sistema de evaluación de Google) la confianza y colaboración quedan incompletas';
     statusLabel = 'Implementación parcial · Brecha abierta';
     warningNote = `Avance importante, pero ${missing}.`;
   } else if (activeCount === 1) {
@@ -172,7 +172,7 @@ export interface GameChoice {
 }
 
 export interface GameScenario {
-  quarter: 'Q1' | 'Q2' | 'Q3' | 'Q4';
+  quarter: 'T1' | 'T2' | 'T3' | 'T4';
   title: string;
   situation: string;
   choices: GameChoice[];
@@ -188,28 +188,28 @@ export const INITIAL_GAME_METRICS: GameMetrics = {
 
 export const GAME_SCENARIOS: GameScenario[] = [
   {
-    quarter: 'Q1',
+    quarter: 'T1',
     title: 'Pico de entregas en IA (60 h/semana)',
     situation:
-      'Los equipos clave acumulan jornadas de 60 horas y el 57 % reporta agotamiento. ¿Qué decides para el primer trimestre?',
+      'Los equipos clave acumulan jornadas de 60 horas y el 57 % reporta agotamiento laboral. ¿Qué decides para el primer trimestre?',
     choices: [
       {
         id: 'q1-inaction',
-        label: 'Mantener 60 h y control por credencial',
+        label: 'Mantener 60 h y control por carné',
         summary: 'Presionar presencia física sin cambiar el volumen de objetivos.',
         alignment: 'inaction',
         delta: { trust: -14, health: -16, retention: -16, delivery: -8, savingsM: -8.5 },
         feedback:
-          'Según OMS/OIT y Pencavel, superar 55 h dispara errores, eleva +35 % el riesgo de ACV y acelera renuncias críticas.',
+          'Según la OMS/OIT y Pencavel, superar 55 horas dispara errores, eleva +35 % el riesgo de accidente cerebrovascular y acelera renuncias críticas.',
       },
       {
         id: 'q1-plan',
-        label: 'Activar STAR (40 h y tope de 3 OKR)',
+        label: 'Activar STAR (transformación del trabajo): 40 h y 3 objetivos',
         summary: 'Foco en entregables, horas núcleo protegidas y desconexión nocturna.',
         alignment: 'plan',
         delta: { trust: 14, health: 16, retention: 14, delivery: 6, savingsM: 14.0 },
         feedback:
-          'Correcto: priorizar ≤ 3 OKR y recuperar 40 h estabiliza la precisión cognitiva sin frenar las entregas técnicas.',
+          'Correcto: priorizar máximo 3 objetivos (OKR) y recuperar 40 horas estabiliza la precisión mental sin frenar las entregas técnicas.',
       },
       {
         id: 'q1-palliative',
@@ -218,33 +218,33 @@ export const GAME_SCENARIOS: GameScenario[] = [
         alignment: 'palliative',
         delta: { trust: -2, health: -8, retention: -4, delivery: -2, savingsM: -3.5 },
         feedback:
-          'El dinero no revierte la fatiga fisiológica: la crisis es de diseño del trabajo y confianza, no salarial.',
+          'El dinero no revierte la fatiga física: la crisis es de diseño del trabajo y confianza, no salarial.',
       },
     ],
   },
   {
-    quarter: 'Q2',
-    title: 'Evaluación GRAD y cuota baja del 6 %',
+    quarter: 'T2',
+    title: 'Evaluación GRAD (desempeño de Google) y cuota baja del 6 %',
     situation:
       'Se acerca el ciclo de desempeño. La distribución forzada del 6 % genera competencia interna y bloquea el apoyo entre equipos.',
     choices: [
       {
         id: 'q2-plan',
-        label: 'Eliminar cuota (0 %) e instalar Check-ins',
-        summary: 'Desligar OKR del bono y aplicar retroalimentación trimestral (modelo Adobe).',
+        label: 'Eliminar cuota (0 %) e instalar seguimiento formativo',
+        summary: 'Desligar objetivos del bono y aplicar conversaciones trimestrales como en Adobe Check-in (seguimiento continuo).',
         alignment: 'plan',
         delta: { trust: 16, health: 10, retention: 14, delivery: 5, savingsM: 13.5 },
         feedback:
-          'Excelente: Adobe redujo 30 % la rotación voluntaria al sustituir cuotas punitivas por Check-ins de desarrollo.',
+          'Excelente: Adobe redujo 30 % la rotación voluntaria al sustituir cuotas punitivas por conversaciones formativas de desarrollo.',
       },
       {
         id: 'q2-inaction',
-        label: 'Conservar la cuota del 6 % ligada a OKR',
+        label: 'Conservar la cuota del 6 % ligada a objetivos',
         summary: 'Mantener el esquema punitivo actual para filtrar bajo desempeño.',
         alignment: 'inaction',
         delta: { trust: -15, health: -10, retention: -14, delivery: -5, savingsM: -7.0 },
         feedback:
-          'La cuota forzada castiga la colaboración transversal y alimenta peticiones colectivas por inestabilidad.',
+          'La cuota forzada castiga la colaboración entre áreas y alimenta peticiones colectivas por inestabilidad.',
       },
       {
         id: 'q2-palliative',
@@ -258,10 +258,10 @@ export const GAME_SCENARIOS: GameScenario[] = [
     ],
   },
   {
-    quarter: 'Q3',
+    quarter: 'T3',
     title: 'Compresión de mandos medios (-35 % líderes)',
     situation:
-      'Tras los recortes, los gerentes tienen 3× más riesgo de burnout y solo 22 % de compromiso Gallup. ¿Cómo intervienes?',
+      'Tras los recortes, los gerentes tienen 3 veces más riesgo de agotamiento laboral y solo 22 % de compromiso según Gallup (consultora global). ¿Cómo intervienes?',
     choices: [
       {
         id: 'q3-inaction',
@@ -274,16 +274,16 @@ export const GAME_SCENARIOS: GameScenario[] = [
       },
       {
         id: 'q3-palliative',
-        label: 'Enviar cápsulas grabadas de mindfulness',
+        label: 'Enviar cápsulas grabadas de atención plena',
         summary: 'Capacitación individual sin aliviar el alcance de los equipos.',
         alignment: 'palliative',
         delta: { trust: -2, health: 2, retention: -3, delivery: 0, savingsM: -1.5 },
         feedback:
-          'ISO 45003 exige arreglar el trabajo antes que entrenar resiliencia individual; los cursos aislados no bastan.',
+          'La norma ISO 45003 exige arreglar el trabajo antes que entrenar resistencia individual; los cursos aislados no bastan.',
       },
       {
         id: 'q3-plan',
-        label: 'Coaches OKR + 0 h nuevas de reunión',
+        label: 'Asesores en objetivos + 0 h nuevas de reunión',
         summary: 'Respaldo experto a líderes y redistribución limpia de carga.',
         alignment: 'plan',
         delta: { trust: 14, health: 15, retention: 12, delivery: 4, savingsM: 12.5 },
@@ -293,28 +293,28 @@ export const GAME_SCENARIOS: GameScenario[] = [
     ],
   },
   {
-    quarter: 'Q4',
+    quarter: 'T4',
     title: 'Auditoría final y escalamiento global',
     situation:
-      'La junta directiva pide evidencia auditable para escalar a los 204.757 empleados de Alphabet cumpliendo HIPAA y GDPR.',
+      'La junta directiva pide evidencia auditable para escalar a los 204.757 empleados de Alphabet cumpliendo HIPAA (privacidad médica de EE. UU.) y GDPR (protección de datos europea).',
     choices: [
       {
         id: 'q4-plan',
-        label: 'Tablero agregado TML (n ≥ 10) sin uso punitivo',
-        summary: 'ISO 30414:2025 anónimo por grupo, protegiendo privacidad médica.',
+        label: 'Tablero agregado por niveles TML (n ≥ 10) sin uso punitivo',
+        summary: 'Norma ISO 30414:2025 anónima por grupo, protegiendo la privacidad médica.',
         alignment: 'plan',
         delta: { trust: 11, health: 10, retention: 10, delivery: 3, savingsM: 10.9 },
         feedback:
-          'Cierre impecable: medir sin vigilar blinda el cumplimiento legal, consolida la confianza y valida el ROI 11,19×.',
+          'Cierre impecable: medir sin vigilar blinda el cumplimiento legal, consolida la confianza y valida el retorno de 11,19 veces la inversión.',
       },
       {
         id: 'q4-inaction',
         label: 'Reportes individuales de estrés por persona',
-        summary: 'Exigir métricas nominales a Lyra Health y Workspace.',
+        summary: 'Exigir métricas con nombre propio a Lyra Health (salud mental) y Google Workspace (herramientas de trabajo).',
         alignment: 'inaction',
         delta: { trust: -20, health: -12, retention: -15, delivery: -4, savingsM: -10.0 },
         feedback:
-          'Incumple HIPAA/GDPR y destruye el contrato psicológico: nadie usará programas de bienestar bajo vigilancia.',
+          'Incumple HIPAA (privacidad médica) y GDPR (protección de datos), y destruye el contrato psicológico: nadie usará programas de bienestar bajo vigilancia.',
       },
       {
         id: 'q4-palliative',
@@ -323,7 +323,7 @@ export const GAME_SCENARIOS: GameScenario[] = [
         alignment: 'palliative',
         delta: { trust: 0, health: 2, retention: -5, delivery: -4, savingsM: -2.5 },
         feedback:
-          'Sin signos vitales ISO 30414 el CFO no puede verificar el retorno ni sostener el presupuesto en Q4.',
+          'Sin signos vitales bajo la norma ISO 30414, la dirección financiera no puede verificar el retorno ni sostener el presupuesto en el cuarto trimestre.',
       },
     ],
   },
@@ -361,7 +361,7 @@ export function evaluateGameOutcome(metrics: GameMetrics, alignments: ChoiceAlig
       tier: 'excelente',
       title: 'Liderazgo sostenible · Plan validado',
       summary:
-        'Lograste estabilizar el talento crítico, revertir el burnout y sostener la entrega técnica con retorno financiero positivo.',
+        'Lograste estabilizar el talento crítico, revertir el agotamiento laboral y sostener la entrega técnica con retorno financiero positivo.',
       planChoicesCount,
     };
   }

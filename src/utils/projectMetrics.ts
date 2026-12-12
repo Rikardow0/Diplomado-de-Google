@@ -83,7 +83,7 @@ export function evaluateWorkweekRisk(rawHours: number): WorkweekEvaluation {
       productivityIndex: 100,
       strokeRiskDeltaPercent: 0,
       cardiacRiskDeltaPercent: 0,
-      complianceStatus: 'Cumple estándar STAR y límite ordinario de 40 h',
+      complianceStatus: 'Cumple el protocolo STAR (transformación del trabajo) y el límite ordinario de 40 h',
       summary:
         'Máxima precisión cognitiva, recuperación nocturna garantizada (≥ 11 h) y sostenibilidad contractual a largo plazo.',
     };
@@ -129,7 +129,7 @@ export function evaluateWorkweekRisk(rawHours: number): WorkweekEvaluation {
     productivityIndex: Math.round(productivityIndex),
     strokeRiskDeltaPercent: 35,
     cardiacRiskDeltaPercent: 17,
-    complianceStatus: 'Incumple marco biológico y legal · Alto riesgo de burnout CIE-11',
+    complianceStatus: 'Incumple el marco biológico y legal · Alto riesgo de agotamiento laboral (CIE-11)',
     summary:
       'OMS/OIT (2021): ≥ 55 h/semana eleva +35 % el riesgo de ACV y +17 % la cardiopatía isquémica; Pencavel confirma caída brusca de productividad.',
   };

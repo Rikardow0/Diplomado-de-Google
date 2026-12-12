@@ -100,7 +100,7 @@ export function ChapterInicio({ onNavigate, onOpenTopic }: ChapterInicioProps) {
         <div className="rounded-2xl border border-[#DADCE0] bg-white p-4 sm:p-5">
           <p className="text-xs font-medium text-[#5F6368]">Horizonte</p>
           <p className="mt-1 font-display text-2xl font-bold text-[#1A73E8] tabular-nums sm:text-3xl">12 meses</p>
-          <p className="mt-1 text-xs text-[#5F6368]">3 trimestres piloto + Q4 escala</p>
+          <p className="mt-1 text-xs text-[#5F6368]">3 trimestres piloto y escala en el 4.º</p>
         </div>
         <div className="rounded-2xl border border-[#DADCE0] bg-white p-4 sm:p-5">
           <p className="text-xs font-medium text-[#5F6368]">Meta rotación crítica</p>
@@ -108,9 +108,9 @@ export function ChapterInicio({ onNavigate, onOpenTopic }: ChapterInicioProps) {
           <p className="mt-1 text-xs text-[#5F6368]">Desde línea base de 13,8 %</p>
         </div>
         <div className="rounded-2xl border border-[#DADCE0] bg-white p-4 sm:p-5">
-          <p className="text-xs font-medium text-[#5F6368]">Inversión OpEx</p>
+          <p className="text-xs font-medium text-[#5F6368]">Presupuesto operativo</p>
           <p className="mt-1 font-display text-2xl font-bold text-[#B06000] tabular-nums sm:text-3xl">USD 5 M</p>
-          <p className="mt-1 text-xs text-[#5F6368]">USD 0 en CapEx · 10.000 cohorte</p>
+          <p className="mt-1 text-xs text-[#5F6368]">Sin compra de equipos · 10.000 personas</p>
         </div>
         <div className="rounded-2xl border border-[#DADCE0] bg-white p-4 sm:p-5">
           <p className="text-xs font-medium text-[#5F6368]">Retorno estándar</p>
@@ -207,12 +207,12 @@ export function ChapterInicio({ onNavigate, onOpenTopic }: ChapterInicioProps) {
             },
             {
               img: BROCHURE_IMAGES.teamBalance,
-              title: 'Mandos medios y STAR',
+              title: 'Mandos medios y protocolo STAR (trabajo)',
               topicId: 'okr-2',
             },
             {
               img: BROCHURE_IMAGES.gradEquity,
-              title: 'Equidad GRAD sin cuotas',
+              title: 'Equidad en GRAD (evaluación) sin cuotas',
               topicId: 'okr-3',
             },
           ].map((item) => (

@@ -18,7 +18,7 @@ export function InactionComparator() {
             id="inaction-comparator-heading"
             className="text-xl font-bold tracking-tight text-[#202124] sm:text-2xl"
           >
-            ¿Qué pasa si no actuamos vs. si aplicamos el plan?
+            ¿Qué pasa si no actuamos o si aplicamos el plan?
           </h2>
           <p className="mt-1 text-sm text-[#5F6368]">
             Desliza el horizonte de meses para comparar el impacto proyectado en la cohorte de 10.000 colaboradores.
@@ -105,7 +105,7 @@ export function InactionComparator() {
 
             <div>
               <div className="flex justify-between text-xs font-semibold text-[#202124]">
-                <span>Índice de burnout (CIE-11)</span>
+                <span>Índice de agotamiento laboral (CIE-11)</span>
                 <span className="text-[#D93025] tabular-nums">
                   {formatSpanishPercent(data.inaction.burnoutPercent)}
                 </span>
@@ -172,7 +172,7 @@ export function InactionComparator() {
 
             <div>
               <div className="flex justify-between text-xs font-semibold text-[#202124]">
-                <span>Índice de burnout (CIE-11)</span>
+                <span>Índice de agotamiento laboral (CIE-11)</span>
                 <span className="text-[#1E8E3E] tabular-nums">
                   {formatSpanishPercent(data.withPlan.burnoutPercent)}
                 </span>
@@ -202,7 +202,7 @@ export function InactionComparator() {
           </div>
 
           <div className="mt-4 flex items-baseline justify-between gap-3 border-t border-[#CEEAD6] pt-3">
-            <span className="text-xs text-[#5F6368]">Costo total (reemplazos + OpEx)</span>
+            <span className="text-xs text-[#5F6368]">Costo total (reemplazos + presupuesto operativo)</span>
             <span className="font-display text-base font-extrabold text-[#137333] tabular-nums whitespace-nowrap shrink-0 sm:text-lg">
               {formatUsd(data.withPlan.cumulativeCostUsd)}
             </span>

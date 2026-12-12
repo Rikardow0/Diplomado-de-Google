@@ -21,17 +21,17 @@ interface ChapterEjecucionProps {
 
 const INACTION_MONTH12_MAP: Record<string, { value: string; note: string }> = {
   'Rotación voluntaria (roles críticos)': { value: '16,4 %', note: '+2,6 pp de fuga en talento crítico' },
-  'Prevalencia de burnout (CIE-11)': { value: '63,0 %', note: 'Desgaste crónico en ascenso' },
+  'Prevalencia de agotamiento laboral (CIE-11)': { value: '63,0 %', note: 'Desgaste crónico en ascenso' },
   'Jornada efectiva semanal': { value: '60+ h', note: 'Sobrecarga sostenida y más errores' },
-  'Mensajería fuera de horario': { value: '34,0 %', note: 'Cultura always-on sin recuperación' },
-  'Cuota forzada baja en GRAD': { value: '6,0 %', note: 'Competencia interna y desconfianza' },
+  'Mensajería fuera de horario': { value: '34,0 %', note: 'Disponibilidad permanente sin recuperación' },
+  'Cuota forzada baja en GRAD (evaluación)': { value: '6,0 %', note: 'Competencia interna y desconfianza' },
   'Percepción de justicia evaluativa': { value: '42,0 %', note: 'Mayor conflictividad y rotación' },
 };
 
 export function ChapterEjecucion({ onOpenTopic }: ChapterEjecucionProps) {
   const [roiMode, setRoiMode] = useState<RoiScenarioMode>('estandar');
   const [retainedCount, setRetainedCount] = useState<number>(180);
-  const [activeQuarterId, setActiveQuarterId] = useState<QuarterMilestone['id']>('Q1');
+  const [activeQuarterId, setActiveQuarterId] = useState<QuarterMilestone['id']>('T1');
   const [month12View, setMonth12View] = useState<'plan' | 'inaccion'>('plan');
 
   const roi = calculateRoiScenario(roiMode, retainedCount);
@@ -42,13 +42,14 @@ export function ChapterEjecucion({ onOpenTopic }: ChapterEjecucionProps) {
     <div className="space-y-10">
       {/* Chapter Intro */}
       <header className="space-y-2">
-        <p className="text-xs font-semibold text-[#1E8E3E]">Capítulo 03 · Presupuesto, ROI, Cronograma y Control</p>
+        <p className="text-xs font-semibold text-[#1E8E3E]">Capítulo 03 · Presupuesto, Retorno Financiero, Cronograma y Control</p>
         <h1 className="text-2xl font-extrabold tracking-tight text-[#202124] sm:text-3xl lg:text-4xl">
-          USD 5 millones en 12 meses, cero CapEx y retorno comprobado
+          USD 5 millones en 12 meses, sin compra de equipos y con retorno comprobado
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-[#5F6368]">
-          Opera sobre infraestructura ya financiada (Workspace, Lyra Health, gPPO y Googlegeist) y
-          recupera la inversión con apenas 33 retenciones críticas.
+          Opera sobre herramientas ya financiadas —Google Workspace (entorno de trabajo), Lyra Health
+          (salud mental), gPPO (plan médico) y Googlegeist (encuesta interna)— y recupera la inversión
+          con apenas 33 retenciones críticas.
         </p>
       </header>
 
@@ -60,13 +61,13 @@ export function ChapterEjecucion({ onOpenTopic }: ChapterEjecucionProps) {
         <div className="rounded-3xl border border-[#DADCE0] bg-white p-5 sm:p-6 lg:col-span-7">
           <div className="flex items-start justify-between gap-3">
             <div>
-              <p className="text-xs font-semibold text-[#1A73E8]">Plan presupuestal · OpEx anual</p>
+              <p className="text-xs font-semibold text-[#1A73E8]">Plan presupuestal · Presupuesto operativo anual</p>
               <h2 id="budget-heading" className="mt-1 text-xl font-bold text-[#202124]">
                 Distribución de USD 5.000.000 por rubro
               </h2>
             </div>
             <span className="font-mono text-xs font-semibold text-[#5F6368] tabular-nums">
-              100 % OpEx
+              100 % operativo
             </span>
           </div>
 
@@ -105,9 +106,9 @@ export function ChapterEjecucion({ onOpenTopic }: ChapterEjecucionProps) {
               </p>
             </div>
             <div className="rounded-2xl border border-[#DADCE0] bg-white p-4">
-              <p className="font-display text-2xl font-extrabold text-[#202124] tabular-nums">USD 0 CapEx</p>
+              <p className="font-display text-2xl font-extrabold text-[#202124] tabular-nums">USD 0 en equipos</p>
               <p className="mt-0.5 text-xs text-[#5F6368]">
-                Cero compra de hardware o software nuevo; pago en 4 hitos verificables.
+                Sin compra de equipos ni programas informáticos nuevos; pago en 4 hitos verificables.
               </p>
             </div>
           </div>
@@ -117,7 +118,7 @@ export function ChapterEjecucion({ onOpenTopic }: ChapterEjecucionProps) {
             onClick={() => onOpenTopic('presupuesto-roi')}
             className="flex min-h-[44px] w-full items-center justify-between rounded-xl bg-[#1A73E8] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[#1765CC]"
           >
-            <span>Abrir ficha financiera y tabla ROI</span>
+            <span>Abrir ficha financiera y tabla de retorno</span>
             <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
           </button>
         </div>
@@ -220,7 +221,7 @@ export function ChapterEjecucion({ onOpenTopic }: ChapterEjecucionProps) {
                 {roiMode === 'conservador' ? 'conservador (0,5×)' : 'estándar (1,0×)'}
               </strong>
               : <span className="font-mono tabular-nums">{formatUsd(roi.costPerExitUsd)}</span>. No
-              incluye ahorros extra por incapacidades ni indemnizaciones VEP evitadas.
+              incluye ahorros extra por incapacidades ni indemnizaciones de salida voluntaria evitadas.
             </p>
           </div>
 
@@ -232,7 +233,7 @@ export function ChapterEjecucion({ onOpenTopic }: ChapterEjecucionProps) {
               </p>
             </div>
             <div className="rounded-2xl bg-[#E8F0FE] p-4">
-              <p className="text-xs font-medium text-[#174EA6]">ROI anual estimado</p>
+              <p className="text-xs font-medium text-[#174EA6]">Retorno anual estimado</p>
               <p className="mt-1 font-display text-3xl font-extrabold text-[#174EA6] tabular-nums">
                 {formatSpanishPercent(roi.roiPercent)}
               </p>
@@ -269,7 +270,7 @@ export function ChapterEjecucion({ onOpenTopic }: ChapterEjecucionProps) {
               <span>Cronograma 12 meses · Pagos por hito</span>
             </div>
             <h2 id="roadmap-heading" className="mt-1 text-xl font-bold text-[#202124]">
-              Piloto de 3 trimestres y escalamiento en Q4
+              Piloto de 3 trimestres y escalamiento en el trimestre 4
             </h2>
           </div>
 
@@ -355,7 +356,7 @@ export function ChapterEjecucion({ onOpenTopic }: ChapterEjecucionProps) {
               >
                 <span className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4" aria-hidden="true" />
-                  <span>Auditoría HIPAA/GDPR y tablero TML</span>
+                  <span>Auditoría HIPAA/GDPR (privacidad) y tablero por niveles</span>
                 </span>
                 <BookOpen className="h-4 w-4 shrink-0" aria-hidden="true" />
               </button>
@@ -447,7 +448,7 @@ export function ChapterEjecucion({ onOpenTopic }: ChapterEjecucionProps) {
           <BrochureImage
             src={BROCHURE_IMAGES.globalScaling}
             alt="Atrio arquitectónico luminoso de campus tecnológico global listo para escalar"
-            caption="Escalamiento global en Q4 para los más de 200.000 empleados de Alphabet."
+            caption="Escalamiento global en el trimestre 4 para los más de 200.000 empleados de Alphabet."
             aspectClass="aspect-[16/10]"
           />
 
@@ -466,8 +467,9 @@ export function ChapterEjecucion({ onOpenTopic }: ChapterEjecucionProps) {
                 USD 5 M; la meta evita 180 salidas críticas.
               </li>
               <li>
-                <strong className="text-white">Medir sin vigilar:</strong> datos agregados por nivel
-                TML (n ≥ 10) sin uso punitivo blindan la confianza.
+                <strong className="text-white">Medir sin vigilar:</strong> datos agregados por
+                niveles TML (alta dirección, mandos medios y operativo, n ≥ 10) sin uso punitivo
+                blindan la confianza.
               </li>
             </ul>
           </div>

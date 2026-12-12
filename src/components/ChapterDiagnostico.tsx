@@ -19,7 +19,7 @@ const SYMPTOM_SCENARIOS: Record<
   }
 > = {
   hoy: {
-    footnote: '57 % reporta burnout (Ipsos 2026) · 80 % carga pesada (Deloitte 2025)',
+    footnote: '57 % reporta agotamiento laboral (Ipsos 2026) · 80 % carga pesada (Deloitte 2025)',
     items: [
       {
         num: '01',
@@ -31,14 +31,14 @@ const SYMPTOM_SCENARIOS: Record<
       {
         num: '02',
         title: 'Incertidumbre',
-        detail: 'Cuota baja de 6 % en GRAD y más de 70.000 ofertas de retiro (VEP).',
+        detail: 'Cuota baja de 6 % en GRAD (evaluación) y más de 70.000 salidas voluntarias.',
         accent: 'text-[#B06000]',
         surface: 'bg-[#F8F9FA]',
       },
       {
         num: '03',
         title: 'Conflicto colectivo',
-        detail: '4.500 firmas por estabilidad y acceso sindical en Reino Unido/DeepMind.',
+        detail: '4.500 firmas por estabilidad y acceso sindical en Reino Unido y Google DeepMind (división de IA).',
         accent: 'text-[#1A73E8]',
         surface: 'bg-[#F8F9FA]',
       },
@@ -50,7 +50,7 @@ const SYMPTOM_SCENARIOS: Record<
       {
         num: '+52 %',
         title: 'Desgaste crónico',
-        detail: 'El burnout escala a 52,5 % y el rendimiento cae en equipos de IA.',
+        detail: 'El agotamiento laboral escala a 52,5 % y el rendimiento cae en equipos de IA.',
         accent: 'text-[#A50E0E]',
         surface: 'bg-[#FCE8E6]/65',
       },
@@ -76,21 +76,21 @@ const SYMPTOM_SCENARIOS: Record<
       {
         num: '40 h',
         title: 'Carga sostenible',
-        detail: 'Protocolo STAR, ≤ 3 OKR activos y descenso del burnout a ≤ 33,0 %.',
+        detail: 'Protocolo STAR (transformación del trabajo), ≤ 3 objetivos y agotamiento en ≤ 33,0 %.',
         accent: 'text-[#137333]',
         surface: 'bg-[#E6F4EA]/65',
       },
       {
         num: '< 8 %',
         title: 'Estabilidad real',
-        detail: 'GRAD sin cuota (0 %), Check-ins trimestrales y retención de especialistas.',
+        detail: 'GRAD (evaluación) sin cuota (0 %), seguimiento formativo y retención de especialistas.',
         accent: 'text-[#137333]',
         surface: 'bg-[#E6F4EA]/65',
       },
       {
         num: '≥ 75 %',
         title: 'Confianza restaurada',
-        detail: 'Equidad en Googlegeist, apoyo a líderes y medición anónima TML.',
+        detail: 'Equidad en Googlegeist (encuesta interna), apoyo a líderes y medición anónima por niveles.',
         accent: 'text-[#137333]',
         surface: 'bg-[#E6F4EA]/65',
       },
@@ -120,8 +120,8 @@ export function ChapterDiagnostico({ onOpenTopic, onNavigate }: ChapterDiagnosti
           La crisis no es de dinero: es de confianza
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-[#5F6368]">
-          Con ingresos de USD 127.577 millones en Q3 2026 y 204.757 empleados, Google LLC enfrenta una
-          fractura del contrato psicológico que acelera el desgaste y la fuga de especialistas.
+          Con ingresos de USD 127.577 millones en el 3.er trimestre de 2026 y 204.757 empleados, Google LLC
+          enfrenta una fractura del contrato psicológico que acelera el desgaste y la fuga de especialistas.
         </p>
       </header>
 
@@ -312,7 +312,7 @@ export function ChapterDiagnostico({ onOpenTopic, onNavigate }: ChapterDiagnosti
               className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-xl border border-[#DADCE0] bg-white px-4 py-2.5 text-sm font-semibold text-[#1A73E8] transition-colors hover:bg-[#E8F0FE] whitespace-nowrap"
             >
               <BookOpen className="h-4 w-4" aria-hidden="true" />
-              <span>Ver evidencia sobre fatiga cognitiva</span>
+              <span>Ver evidencia sobre fatiga mental</span>
             </button>
           </div>
         </div>
@@ -324,7 +324,7 @@ export function ChapterDiagnostico({ onOpenTopic, onNavigate }: ChapterDiagnosti
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold text-[#D93025]">
               <Users className="h-4 w-4" aria-hidden="true" />
-              <span>Capa Mid · Mandos medios</span>
+              <span>Mandos medios · Nivel intermedio</span>
             </div>
             <h2 className="mt-2 text-xl font-bold text-[#202124]">
               Los mandos medios cargan con el desgaste de todos
@@ -341,11 +341,11 @@ export function ChapterDiagnostico({ onOpenTopic, onNavigate }: ChapterDiagnosti
               </div>
               <div className="rounded-2xl bg-[#FEF7E0] p-3.5 text-center">
                 <p className="font-display text-xl font-extrabold text-[#8C4A00] tabular-nums sm:text-2xl">3×</p>
-                <p className="mt-1 text-[11px] leading-tight text-[#5F6368]">Tasa de burnout</p>
+                <p className="mt-1 text-[11px] leading-tight text-[#5F6368]">Agotamiento laboral</p>
               </div>
               <div className="rounded-2xl bg-[#E8F0FE] p-3.5 text-center">
                 <p className="font-display text-xl font-extrabold text-[#174EA6] tabular-nums sm:text-2xl">22 %</p>
-                <p className="mt-1 text-[11px] leading-tight text-[#5F6368]">Compromiso Gallup</p>
+                <p className="mt-1 text-[11px] leading-tight text-[#5F6368]">Compromiso (Gallup)</p>
               </div>
             </div>
           </div>
@@ -372,9 +372,9 @@ export function ChapterDiagnostico({ onOpenTopic, onNavigate }: ChapterDiagnosti
             <div className="mt-4 grid grid-cols-2 gap-3">
               {[
                 { name: 'Biológico', desc: 'Techo 40 h (máx. 48 h) y descanso ≥ 11 h.' },
-                { name: 'Organizacional', desc: 'Google re:Work: ≤ 3 OKR sin vínculo salarial.' },
+                { name: 'Organizacional', desc: 'Google re:Work (prácticas): ≤ 3 objetivos sin vínculo salarial.' },
                 { name: 'Seguridad ISO', desc: 'ISO 45001 y 45003: arreglar el trabajo.' },
-                { name: 'Legal global', desc: 'OIT, UE, Ley 2101, HIPAA y GDPR.' },
+                { name: 'Legal global', desc: 'OIT, UE, Ley 2101, HIPAA (salud) y GDPR (datos).' },
               ].map((m) => (
                 <div key={m.name} className="rounded-2xl bg-[#F8F9FA] p-3.5">
                   <h3 className="text-sm font-bold text-[#202124]">{m.name}</h3>
@@ -399,7 +399,7 @@ export function ChapterDiagnostico({ onOpenTopic, onNavigate }: ChapterDiagnosti
       <div className="flex items-center justify-between rounded-2xl border border-[#DADCE0] bg-[#F8F9FA] p-4 sm:p-5">
         <div>
           <p className="text-xs font-medium text-[#5F6368]">Siguiente capítulo</p>
-          <p className="text-sm font-bold text-[#202124]">02. Estrategia, 3 OKR y 12 acciones</p>
+          <p className="text-sm font-bold text-[#202124]">02. Estrategia, 3 objetivos clave y 12 acciones</p>
         </div>
         <button
           type="button"

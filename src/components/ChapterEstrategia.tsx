@@ -36,23 +36,23 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
     <div className="space-y-10">
       {/* Chapter Intro */}
       <header className="space-y-2">
-        <p className="text-xs font-semibold text-[#B06000]">Capítulo 02 · Estrategia, OKR y Acciones</p>
+        <p className="text-xs font-semibold text-[#B06000]">Capítulo 02 · Estrategia, Objetivos (OKR) y Acciones</p>
         <h1 className="text-2xl font-extrabold tracking-tight text-[#202124] sm:text-3xl lg:text-4xl">
-          Menos rotación y burnout con tres OKR enfocados
+          Menos rotación y agotamiento laboral con tres objetivos enfocados
         </h1>
         <p className="max-w-2xl text-base leading-relaxed text-[#5F6368]">
-          Los OKR por sí solos no reducen la sobrecarga: el plan ensambla prevención ISO 45003,
-          protocolo STAR de Google re:Work y reporte auditable ISO 30414:2025.
+          Los objetivos (OKR) por sí solos no reducen la sobrecarga: el plan ensambla prevención ISO 45003,
+          el protocolo STAR (transformación del trabajo) de Google re:Work (prácticas de trabajo) y reporte auditable ISO 30414:2025.
         </p>
       </header>
 
-      {/* SMART Objective + Isometric C++ / ISO Architecture Visual */}
+      {/* SMART Objective + 3-Layer Spanish Architecture Visual */}
       <section className="grid grid-cols-1 items-stretch gap-5 lg:grid-cols-12">
         <div className="flex flex-col justify-between rounded-3xl border border-[#DADCE0] bg-white p-6 lg:col-span-6">
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold text-[#1A73E8]">
               <Layers className="h-4 w-4" aria-hidden="true" />
-              <span>Objetivo General SMART · 12 meses</span>
+              <span>Objetivo General SMART (específico, medible, alcanzable, relevante y con plazo)</span>
             </div>
             <h2 className="mt-2 text-xl font-bold text-[#202124]">
               Dos metas cuantificables sin frenar la entrega
@@ -72,7 +72,7 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
                   -25 %
                 </p>
                 <p className="mt-1 text-xs leading-snug text-[#137333]">
-                  Índice de burnout CIE-11 QD85 (óptimo ≤ 33,0 %).
+                  Índice de agotamiento laboral CIE-11 QD85 (óptimo ≤ 33,0 %).
                 </p>
               </div>
             </div>
@@ -86,12 +86,12 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
                 origen de la sobrecarga fijando jornada de 40 h y desconexión digital.
               </p>
               <p>
-                <strong className="text-[#B06000]">Capa 2 · Enfoque (Google re:Work):</strong> limita la
-                cartera a máximo 3 OKR por equipo y elimina la cuota baja forzada en GRAD (0 %).
+                <strong className="text-[#B06000]">Capa 2 · Enfoque (Google re:Work —prácticas de trabajo—):</strong> limita la
+                cartera a máximo 3 objetivos (OKR) por equipo y elimina la cuota baja forzada en GRAD (evaluación de desempeño, 0 %).
               </p>
               <p>
                 <strong className="text-[#1E8E3E]">Capa 3 · Medición segura (ISO 30414):</strong> verifica
-                resultados en un tablero TML anónimo que cumple HIPAA y GDPR sin vigilar personas.
+                resultados en un tablero por niveles TML (alta dirección, mandos medios y operativo) que cumple HIPAA (privacidad médica) y GDPR (protección de datos) sin vigilar personas.
               </p>
             </div>
           </div>
@@ -127,18 +127,18 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
           <span>Población objetivo y alcance del piloto</span>
         </div>
         <h2 id="population-scope-heading" className="mt-1.5 text-xl font-bold text-[#202124] sm:text-2xl">
-          ¿A quiénes impacta el plan antes de desplegar los OKR?
+          ¿A quiénes impacta el plan antes de desplegar los objetivos (OKR)?
         </h2>
 
         <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-3">
           <article className="rounded-2xl border border-[#FAD2CF] bg-[#FCE8E6]/45 p-5">
             <p className="font-display text-lg font-extrabold text-[#A50E0E] tabular-nums">
-              1.000 · Capa Mid
+              1.000 · Nivel intermedio (Capa Mid)
             </p>
             <h3 className="mt-1 text-base font-bold text-[#202124]">Mandos medios</h3>
             <p className="mt-2 text-sm leading-relaxed text-[#3C4043]">
-              Gerentes de ingeniería y producto (L5–L7 con equipo a cargo) que actúan como enlace
-              operativo y evaluadores en GRAD.
+              Gerentes de ingeniería y producto (niveles L5–L7 con equipo a cargo) que actúan como
+              enlace operativo y evaluadores en GRAD (sistema de evaluación de Google).
             </p>
           </article>
 
@@ -148,8 +148,8 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
             </p>
             <h3 className="mt-1 text-base font-bold text-[#202124]">Roles críticos</h3>
             <p className="mt-2 text-sm leading-relaxed text-[#3C4043]">
-              Especialistas estratégicos (L6–L8 en IA, Cloud, SRE y seguridad) y líderes técnicos
-              clave de alto costo de reemplazo.
+              Especialistas estratégicos (niveles L6–L8 en IA, nube —Cloud—, ingeniería de
+              confiabilidad —SRE— y seguridad) y líderes técnicos clave de alto costo de reemplazo.
             </p>
           </article>
 
@@ -159,21 +159,23 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
             </p>
             <h3 className="mt-1 text-base font-bold text-[#202124]">Resto de la población</h3>
             <p className="mt-2 text-sm leading-relaxed text-[#3C4043]">
-              Contribuyentes individuales operativos (L3–L4) y directores patrocinadores (Capa Top)
-              de las áreas piloto —afectados por los OKR, horarios y evaluaciones de equipo—, más
-              el resto de la plantilla directa de Google LLC (204.757) proyectada para escalamiento
-              en Q4.
+              Contribuyentes individuales operativos (niveles L3–L4) y directores patrocinadores
+              (alta dirección —Capa Top—) de las áreas piloto —afectados por los objetivos (OKR),
+              horarios y evaluaciones de equipo—, más el resto de la plantilla directa de Google LLC
+              (204.757) proyectada para escalamiento en el trimestre 4.
             </p>
           </article>
         </div>
       </section>
 
-      {/* The 3 OKR Cards (Hick's Law: concise numbers + deep-dive button) */}
+      {/* The 3 OKR Cards */}
       <section aria-labelledby="okrs-heading" className="space-y-4">
         <div>
-          <p className="text-xs font-semibold text-[#1A73E8]">Tope de cartera por equipo (Google OKR Playbook)</p>
+          <p className="text-xs font-semibold text-[#1A73E8]">
+            Tope de cartera por equipo · Google OKR Playbook (manual de objetivos y resultados clave de Google)
+          </p>
           <h2 id="okrs-heading" className="mt-1 text-2xl font-bold text-[#202124]">
-            Tres OKR interdependientes con métricas de resguardo
+            Tres objetivos clave (OKR) interdependientes con métricas de resguardo
           </h2>
         </div>
 
@@ -182,7 +184,7 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
           <article className="flex flex-col justify-between rounded-3xl border border-[#DADCE0] bg-white p-5 sm:p-6">
             <div>
               <p className="text-xs font-semibold text-[#1A73E8]">
-                OKR 1 · Comprometido · Puntaje 1,0
+                Objetivo 1 (OKR 1) · Comprometido · Puntaje 1,0
               </p>
               <h3 className="mt-1.5 text-lg font-bold text-[#202124]">
                 Continuidad contractual y carga sostenible
@@ -190,21 +192,21 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
 
               <div className="mt-4 space-y-2.5">
                 <div className="flex items-baseline justify-between rounded-xl bg-[#F8F9FA] px-3.5 py-2.5">
-                  <span className="text-xs text-[#5F6368]">KR 1.1 Rotación crítica</span>
+                  <span className="text-xs text-[#5F6368]">Resultado 1.1 · Rotación crítica</span>
                   <span className="font-display text-base font-bold text-[#1A73E8] tabular-nums">&lt; 8 %</span>
                 </div>
                 <div className="flex items-baseline justify-between rounded-xl bg-[#F8F9FA] px-3.5 py-2.5">
-                  <span className="text-xs text-[#5F6368]">KR 1.2 Jornada / fuera horario</span>
+                  <span className="text-xs text-[#5F6368]">Resultado 1.2 · Jornada / horario</span>
                   <span className="font-display text-base font-bold text-[#1A73E8] tabular-nums">40 h · &lt; 5 %</span>
                 </div>
                 <div className="flex items-baseline justify-between rounded-xl bg-[#F8F9FA] px-3.5 py-2.5">
-                  <span className="text-xs text-[#5F6368]">KR 1.3 Cartera y Core Hours</span>
+                  <span className="text-xs text-[#5F6368]">Resultado 1.3 · Cartera y horas núcleo</span>
                   <span className="font-display text-base font-bold text-[#1A73E8] tabular-nums">≤ 3 · ≥ 80 %</span>
                 </div>
               </div>
 
               <p className="mt-3 text-xs text-[#5F6368]">
-                Resguardo: ≥ 0,95 en OKR comprometidos de entrega técnica.
+                Resguardo: ≥ 0,95 en objetivos comprometidos de entrega técnica.
               </p>
             </div>
 
@@ -213,7 +215,7 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
               onClick={() => onOpenTopic('okr-1')}
               className="mt-5 flex min-h-[44px] w-full items-center justify-between rounded-xl bg-[#E8F0FE] px-4 py-2.5 text-sm font-semibold text-[#174EA6] transition-colors hover:bg-[#D2E3FC]"
             >
-              <span>Profundizar OKR 1</span>
+              <span>Profundizar Objetivo 1</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </article>
@@ -222,29 +224,29 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
           <article className="flex flex-col justify-between rounded-3xl border border-[#DADCE0] bg-white p-5 sm:p-6">
             <div>
               <p className="text-xs font-semibold text-[#D93025]">
-                OKR 2 · Comprometido · Puntaje 1,0
+                Objetivo 2 (OKR 2) · Comprometido · Puntaje 1,0
               </p>
               <h3 className="mt-1.5 text-lg font-bold text-[#202124]">
-                Prevenir el burnout y apoyar a los líderes
+                Prevenir el agotamiento laboral y apoyar a los líderes
               </h3>
 
               <div className="mt-4 space-y-2.5">
                 <div className="flex items-baseline justify-between rounded-xl bg-[#F8F9FA] px-3.5 py-2.5">
-                  <span className="text-xs text-[#5F6368]">KR 2.1 Índice burnout</span>
+                  <span className="text-xs text-[#5F6368]">Resultado 2.1 · Agotamiento laboral</span>
                   <span className="font-display text-base font-bold text-[#D93025] tabular-nums">-25 % (≤ 33 %)</span>
                 </div>
                 <div className="flex items-baseline justify-between rounded-xl bg-[#F8F9FA] px-3.5 py-2.5">
-                  <span className="text-xs text-[#5F6368]">KR 2.2 Incapacidades / Lyra</span>
+                  <span className="text-xs text-[#5F6368]">Resultado 2.2 · Incapacidades / Lyra</span>
                   <span className="font-display text-base font-bold text-[#D93025] tabular-nums">-20 % · 15–25 %</span>
                 </div>
                 <div className="flex items-baseline justify-between rounded-xl bg-[#F8F9FA] px-3.5 py-2.5">
-                  <span className="text-xs text-[#5F6368]">KR 2.3 Mandos / integración</span>
+                  <span className="text-xs text-[#5F6368]">Resultado 2.3 · Mandos / integración</span>
                   <span className="font-display text-base font-bold text-[#D93025] tabular-nums">100 % · ≥ 70 %</span>
                 </div>
               </div>
 
               <p className="mt-3 text-xs text-[#5F6368]">
-                Resguardo: 0 h adicionales de reunión y 0 KPIs en Blue Dot.
+                Resguardo: 0 h adicionales de reunión y 0 indicadores en Blue Dot (apoyo entre pares).
               </p>
             </div>
 
@@ -253,7 +255,7 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
               onClick={() => onOpenTopic('okr-2')}
               className="mt-5 flex min-h-[44px] w-full items-center justify-between rounded-xl bg-[#FCE8E6] px-4 py-2.5 text-sm font-semibold text-[#A50E0E] transition-colors hover:bg-[#FAD2CF]"
             >
-              <span>Profundizar OKR 2</span>
+              <span>Profundizar Objetivo 2</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </article>
@@ -262,7 +264,7 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
           <article className="flex flex-col justify-between rounded-3xl border border-[#DADCE0] bg-white p-5 sm:p-6">
             <div>
               <p className="text-xs font-semibold text-[#B06000]">
-                OKR 3 · Aspiracional · Puntaje 0,7 a 1,0
+                Objetivo 3 (OKR 3) · Aspiracional · Puntaje 0,7 a 1,0
               </p>
               <h3 className="mt-1.5 text-lg font-bold text-[#202124]">
                 Equidad en la evaluación y colaboración
@@ -270,21 +272,21 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
 
               <div className="mt-4 space-y-2.5">
                 <div className="flex items-baseline justify-between rounded-xl bg-[#F8F9FA] px-3.5 py-2.5">
-                  <span className="text-xs text-[#5F6368]">KR 3.1 Cuota baja GRAD</span>
+                  <span className="text-xs text-[#5F6368]">Resultado 3.1 · Cuota GRAD (evaluación)</span>
                   <span className="font-display text-base font-bold text-[#B06000] tabular-nums">0 % (hoy 6 %)</span>
                 </div>
                 <div className="flex items-baseline justify-between rounded-xl bg-[#F8F9FA] px-3.5 py-2.5">
-                  <span className="text-xs text-[#5F6368]">KR 3.2 Justicia Googlegeist</span>
+                  <span className="text-xs text-[#5F6368]">Resultado 3.2 · Justicia interna</span>
                   <span className="font-display text-base font-bold text-[#B06000] tabular-nums">≥ 75 %</span>
                 </div>
                 <div className="flex items-baseline justify-between rounded-xl bg-[#F8F9FA] px-3.5 py-2.5">
-                  <span className="text-xs text-[#5F6368]">KR 3.3 Entregas entre áreas</span>
+                  <span className="text-xs text-[#5F6368]">Resultado 3.3 · Entregas entre áreas</span>
                   <span className="font-display text-base font-bold text-[#B06000] tabular-nums">+20 %</span>
                 </div>
               </div>
 
               <p className="mt-3 text-xs text-[#5F6368]">
-                Resguardo: 100 % evaluadores certificados en feedback cualitativo.
+                Resguardo: 100 % de evaluadores certificados en retroalimentación cualitativa.
               </p>
             </div>
 
@@ -293,7 +295,7 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
               onClick={() => onOpenTopic('okr-3')}
               className="mt-5 flex min-h-[44px] w-full items-center justify-between rounded-xl bg-[#FEF7E0] px-4 py-2.5 text-sm font-semibold text-[#8C4A00] transition-colors hover:bg-[#FEEFC3]"
             >
-              <span>Profundizar OKR 3</span>
+              <span>Profundizar Objetivo 3</span>
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
           </article>
@@ -341,22 +343,22 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
             [
               {
                 key: 'star40h' as const,
-                title: 'OKR 1 · STAR 40 h y ≤ 3 OKR',
+                title: 'Objetivo 1 · STAR (trabajo) 40 h y ≤ 3 metas',
                 desc: 'Frena jornadas de 60 h y protege las horas núcleo.',
                 activeClass: 'border-[#1A73E8] bg-[#E8F0FE]/60',
                 badgeClass: 'bg-[#1A73E8] text-white',
               },
               {
                 key: 'leaderSupportIso' as const,
-                title: 'OKR 2 · ISO 45003 y líderes',
-                desc: 'Coaches OKR, 0 h extra de juntas y apoyo preventivo.',
+                title: 'Objetivo 2 · ISO 45003 y líderes',
+                desc: 'Asesores expertos, 0 h extra de juntas y apoyo preventivo.',
                 activeClass: 'border-[#D93025] bg-[#FCE8E6]/50',
                 badgeClass: 'bg-[#D93025] text-white',
               },
               {
                 key: 'gradNoQuota' as const,
-                title: 'OKR 3 · GRAD 0 % y Check-ins',
-                desc: 'Elimina la cuota baja del 6 % y separa OKR del bono.',
+                title: 'Objetivo 3 · GRAD (evaluación) 0 % y seguimiento',
+                desc: 'Elimina la cuota baja del 6 % y separa metas del bono.',
                 activeClass: 'border-[#F9AB00] bg-[#FEF7E0]/70',
                 badgeClass: 'bg-[#B06000] text-white',
               },
@@ -402,7 +404,7 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
             </p>
           </div>
           <div className="rounded-2xl bg-[#F8F9FA] p-4">
-            <p className="text-xs text-[#5F6368]">Índice burnout</p>
+            <p className="text-xs text-[#5F6368]">Agotamiento laboral</p>
             <p
               className={`mt-1 font-display text-2xl font-extrabold tabular-nums ${
                 strategySim.burnoutPercent <= 34 ? 'text-[#1E8E3E]' : 'text-[#D93025]'
@@ -412,7 +414,7 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
             </p>
           </div>
           <div className="rounded-2xl bg-[#F8F9FA] p-4">
-            <p className="text-xs text-[#5F6368]">Equidad Googlegeist</p>
+            <p className="text-xs text-[#5F6368]">Equidad interna</p>
             <p
               className={`mt-1 font-display text-2xl font-extrabold tabular-nums ${
                 strategySim.fairnessPercent >= 75 ? 'text-[#1A73E8]' : 'text-[#B06000]'
@@ -457,11 +459,19 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
 
           <div
             role="tablist"
-            aria-label="Filtrar acciones por OKR"
+            aria-label="Filtrar acciones por objetivo"
             className="inline-flex items-center gap-1 rounded-xl bg-[#F1F3F4] p-1 overflow-x-auto max-w-full"
           >
             {(['ALL', 'OKR 1', 'OKR 2', 'OKR 3'] as const).map((tab) => {
               const active = okrFilter === tab;
+              const tabLabel =
+                tab === 'ALL'
+                  ? 'Todas (12)'
+                  : tab === 'OKR 1'
+                    ? 'Objetivo 1'
+                    : tab === 'OKR 2'
+                      ? 'Objetivo 2'
+                      : 'Objetivo 3';
               return (
                 <button
                   key={tab}
@@ -475,7 +485,7 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
                       : 'text-[#5F6368] hover:text-[#202124]'
                   }`}
                 >
-                  {tab === 'ALL' ? 'Todas (12)' : tab}
+                  {tabLabel}
                 </button>
               );
             })}
@@ -491,6 +501,12 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
                 : action.okr === 'OKR 2'
                   ? 'text-[#D93025]'
                   : 'text-[#B06000]';
+            const okrLabel =
+              action.okr === 'OKR 1'
+                ? 'Objetivo 1'
+                : action.okr === 'OKR 2'
+                  ? 'Objetivo 2'
+                  : 'Objetivo 3';
 
             return (
               <div key={action.id}>
@@ -502,7 +518,7 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
                 >
                   <div className="min-w-0">
                     <div className="flex items-center gap-2 text-xs text-[#5F6368]">
-                      <span className={`font-semibold ${okrColor}`}>{action.okr}</span>
+                      <span className={`font-semibold ${okrColor}`}>{okrLabel}</span>
                       <span aria-hidden="true">·</span>
                       <span>{action.window}</span>
                     </div>
@@ -542,8 +558,8 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
         <div className="lg:col-span-5">
           <BrochureImage
             src={BROCHURE_IMAGES.gradEquity}
-            alt="Ingenieras realizando una conversación de desarrollo tipo Check-in en patio soleado"
-            caption="Referente Adobe: sustituir cuotas forzadas por Check-ins redujo 30 % la rotación voluntaria."
+            alt="Ingenieras realizando una conversación de desarrollo en patio soleado"
+            caption="Referente Adobe: sustituir cuotas forzadas por conversaciones de seguimiento redujo 30 % la rotación voluntaria."
             aspectClass="aspect-[4/3] lg:aspect-auto lg:min-h-[260px]"
             className="h-full"
           />
@@ -553,7 +569,7 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
           <div>
             <div className="flex items-center gap-2 text-xs font-semibold text-[#1E8E3E]">
               <Scale className="h-4 w-4" aria-hidden="true" />
-              <span>Modelo actual vs. propuesto</span>
+              <span>Modelo actual frente al propuesto</span>
             </div>
             <h2 className="mt-2 text-xl font-bold text-[#202124]">
               De cuotas punitivas a resultados verificables
@@ -561,9 +577,9 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
 
             <div className="mt-4 space-y-3 text-sm">
               {[
-                { dim: 'Evaluación', before: 'Banda baja 6 % y PIP ligado a OKR', after: 'Cuota 0 % y OKR 100 % separados' },
-                { dim: 'Jornada', before: '60 h IA y control por credencial', after: '40 h (tope 48 h) y horas núcleo STAR' },
-                { dim: 'Metas', before: '~6,2 objetivos impuestos top-down', after: '≤ 3 objetivos, 40–60 % co-creados' },
+                { dim: 'Evaluación', before: 'Banda baja 6 % y sanciones ligadas a metas', after: 'Cuota 0 % y objetivos 100 % separados' },
+                { dim: 'Jornada', before: '60 h IA y control por registro de carné', after: '40 h (tope 48 h) y horas núcleo STAR (trabajo)' },
+                { dim: 'Metas', before: '~6,2 objetivos impuestos desde la dirección', after: '≤ 3 objetivos, 40–60 % co-creados' },
               ].map((row) => (
                 <div
                   key={row.dim}
@@ -592,7 +608,7 @@ export function ChapterEstrategia({ onOpenTopic, onNavigate }: ChapterEstrategia
       <div className="flex items-center justify-between rounded-2xl border border-[#DADCE0] bg-[#F8F9FA] p-4 sm:p-5">
         <div>
           <p className="text-xs font-medium text-[#5F6368]">Último capítulo</p>
-          <p className="text-sm font-bold text-[#202124]">03. Finanzas, Simulador ROI, Cronograma y Auditoría</p>
+          <p className="text-sm font-bold text-[#202124]">03. Finanzas, Simulador de Retorno, Cronograma y Auditoría</p>
         </div>
         <button
           type="button"
